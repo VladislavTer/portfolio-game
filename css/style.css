@@ -1,5 +1,23 @@
 @import url('./reset.css');
 
+/* Обычное начертание */
+@font-face {
+    font-family: 'Pixar One';
+    src: url('../fonts/Pixar-One-Regular.otf') format('opentype');
+    font-weight: normal; /* или 400 */
+    font-style: normal;
+    font-display: swap;
+}
+
+/* Жирное начертание */
+@font-face {
+    font-family: 'Pixar One';
+    src: url('../fonts/Pixar-One-Bold.otf') format('opentype');
+    font-weight: bold; /* или 700 */
+    font-style: normal;
+    font-display: swap;
+}
+
 body {
     min-height: 100vh;
     background-image: url(../Sprites/BgBody.png);
