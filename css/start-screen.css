@@ -1,0 +1,140 @@
+/* ============================================================
+   ЭКРАН СТАРТА (screen-start)
+   Исправлено: адаптивность для ПК (в т.ч. 1920px+), 
+   привязка позиций к процентам/центру, пропорции кнопок.
+   ============================================================ */
+
+#screen-start {
+    position: relative; /* Чтобы absolute-элементы привязывались к нему */
+    width: 100%;
+    max-width: 100%;
+    /* Убираем жесткие 850px. Используем aspect-ratio как у фоновой картинки 
+       или ограничиваем максимальную высоту, чтобы не ломать поток */
+    aspect-ratio: 16 / 9; 
+    max-height: 100vh;
+    background-image: url(../Sprites/BgStart.png);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    margin: 0 auto; /* Центрируем на широких экранах */
+    overflow: hidden;
+}
+
+/* Центральный контейнер для кнопок */
+.start-button__container {
+    position: absolute;
+    top: 45%; /* Чуть выше центра, подстраиваем под фон */
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(10px, 2vh, 20px);
+    z-index: 10;
+}
+
+#screen-start #btn-play,
+#screen-start #btn-options {
+    background-size: 100% 100%; /* Растягиваем кнопку под размер блока */
+    background-repeat: no-repeat;
+    background-position: center;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    outline: none;
+    transition: transform 0.1s ease;
+}
+
+#screen-start #btn-play:active,
+#screen-start #btn-options:active {
+    transform: scale(0.95);
+}
+
+/* Кнопка PLAY (активная) */
+#screen-start #btn-play {
+    background-image: url(../Sprites/ButtonActive.png);
+    /* Ширина зависит от ширины экрана, но ограничена */
+    width: clamp(220px, 28vmin, 400px);
+    height: clamp(56px, 7.2vmin, 100px);
+    font-family: 'Pixar One', system-ui, sans-serif;
+    font-size: clamp(20px, 2.4vmin, 32px);
+    color: #f1d561;
+    text-align: center;
+    text-shadow: 1px 1px 2px #000; /* Для читаемости на фоне */
+}
+
+/* Кнопка OPTIONS */
+#screen-start #btn-options {
+    background-image: url(../Sprites/Button.png);
+    width: clamp(210px, 28vmin, 380px);
+    height: clamp(50px, 6.4vmin, 90px);
+    font-family: 'Pixar One', system-ui, sans-serif;
+    font-size: clamp(18px, 2.2vmin, 28px);
+    color: #faebc9;
+    text-align: center;
+    text-shadow: 1px 1px 2px #000;
+}
+
+/* Стрелки управления (в левом нижнем углу) */
+.arrows {
+    position: absolute;
+    left: 3%; /* Вместо жестких 25px */
+    bottom: 5%;
+    width: clamp(80px, 10vw, 150px);
+    height: auto;
+    z-index: 5;
+}
+
+/* Иконка помощи (в правом нижнем углу) */
+.help-icon {
+    position: absolute;
+    right: 3%;
+    bottom: 5%;
+    width: clamp(30px, 4vw, 60px);
+    height: auto;
+    z-index: 5;
+}
+
+/* Персонажи по бокам */
+.start-character {
+    position: absolute;
+    bottom: 15%; /* Вместо 120px, привязка к высоте экрана */
+    z-index: 5;
+    pointer-events: none; /* Чтобы не блокировали клики, если наезжают */
+}
+
+.start-character img {
+    width: clamp(50px, 7vw, 100px); /* Масштабируем размер самого персонажа */
+    height: auto;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+}
+
+/* Левый персонаж */
+.char-left {
+    left: 30%; /* Вместо 650px */
+}
+
+/* Правый персонаж */
+.char-right {
+    right: 30%; /* Вместо 650px */
+}
+
+/* ============================================================
+   ДОПОЛНИТЕЛЬНАЯ АДАПТАЦИЯ ДЛЯ ШИРОКИХ ЭКРАНОВ (1920px+)
+   ============================================================ */
+@media (min-width: 1920px) {
+    #screen-start {
+        max-height: 1080px; /* Ограничитель, чтобы не было гигантских кнопок */
+    }
+
+    .char-left {
+        left: 32%;
+    }
+
+    .char-right {
+        right: 32%;
+    }
+}

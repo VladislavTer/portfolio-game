@@ -1,0 +1,563 @@
+body {
+    background-image: url(../Sprites/BgBody.png);
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: 0 736px;
+}
+
+.about-hero-section {
+    width: 100%;
+    height: 736px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 60px;
+    background-image: url(../Sprites/about-hero-section.png);
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header__container {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+    position: relative;
+    top: -20px;
+}
+
+header .social-network__container {
+    position: relative;
+    top: -8px;
+}
+
+.header-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+}
+
+.menu .menu-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.menu .menu-list .menu-item {
+    font-family: Pixar One;
+    font-size: 20px;
+    cursor: pointer;
+    color: #F2E2B9;
+}
+
+.menu .menu-list .menu-item:nth-child(1) {
+    background-image: url(../Sprites/AboutMeLinkBg.svg);
+    background-size: contain;
+    background-repeat: no-repeat;
+    width: 300px;
+    height: 80px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.menu .menu-list .menu-item:nth-child(2) {
+    background-image: url(../Sprites/MyWorksLinkBg.svg);
+    background-size: contain;
+    background-repeat: no-repeat;
+    width: 300px;
+    height: 80px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.choose__container {
+    position: relative;
+    left: 125px;
+}
+
+.header-contacts__container {
+    background-image: url(../Sprites/ContactsLinkBg.png);
+    background-size: contain;
+    background-repeat: no-repeat;
+    width: 480px;
+    height: 130px;
+    position: relative;
+    left: 105px;
+}
+
+.header-contacts__container .contacts-link {
+    font-family: Pixar One;
+    font-size: 16px;
+    cursor: pointer;
+    color: #F2E2B9;
+    margin-left: 85px;
+    position: absolute;
+}
+
+.header-contacts__container .contacts-link:nth-child(1) {
+    top: 40px;
+}
+
+.header-contacts__container .contacts-link:nth-child(2) {
+    top: 80px;
+}
+
+.about-content {
+    position: relative;
+    width: 100%;
+    margin-top: -80px;
+    isolation: isolate;
+    box-sizing: border-box;
+    background-image: url("../Sprites/lian-sides-seamless.png");
+    background-repeat: repeat-y;
+    background-position: center top;
+    background-size: 100% auto;
+}
+
+.about-content::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 0;
+    width: 100%;
+    aspect-ratio: 1740 / 887;
+    background-image: url("../Sprites/lian-ramka-top.png");
+    background-repeat: no-repeat;
+    background-position: center top;
+    background-size: 100% auto;
+    -webkit-mask-image: linear-gradient(
+        to bottom,
+        #000 0%,
+        #000 34%,
+        transparent 64%
+    );
+    mask-image: linear-gradient(
+        to bottom,
+        #000 0%,
+        #000 34%,
+        transparent 64%
+    );
+    pointer-events: none;
+}
+
+.about-content > section {
+    position: relative;
+    z-index: 1;
+    top: auto;
+    width: 100%;
+    margin: 0;
+    box-sizing: border-box;
+    background: none;
+}
+
+/* ===== Секции ===== */
+.character-profile__container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 260px 0 160px 0;
+}
+
+.character-title__container {
+    margin-bottom: 15px;
+    text-align: center;
+    font-family: Pixar one;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.character-profile-title,
+.character-skills-title,
+.character-journey-title,
+.character-beyond-title {
+    font-size: 60px;
+    font-weight: 800;
+    color: #FC9D3F;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.character-profile-subtitle,
+.character-skills-subtitle,
+.character-journey-subtitle,
+.character-beyond-subtitle {
+    font-size: 15px;
+    color: #422E1A;
+}
+
+.character-profile_info__container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.character-img__container {
+    background-image: url(../Sprites/BgCharacterAbout.png);
+    background-size: contain;
+    background-repeat: no-repeat;
+    width: 400px;
+    height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.character-img__container img {
+    position: relative;
+    top: 38px;
+    right: 7px;
+}
+
+#casual-avatar {
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+}
+
+.character-info__container {
+    background-image: url(../Sprites/Pergament.png);
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    width: 480px;
+    height: 400px;
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+    font-family: Pixar One;
+}
+
+.character-info__content {
+    padding: 30px;
+    border-radius: 10px;
+    color: #422E1A;
+}
+
+.info-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.info-row {
+    display: flex;
+    align-items: flex-start;
+}
+
+.info-label {
+    width: 140px;
+    flex-shrink: 0;
+    font-size: 12px;
+    color: #6b4e31;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.info-value {
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: #422E1A;
+}
+
+.divider {
+    display: flex;
+    align-items: center;
+    margin: 10px 0;
+}
+
+.divider-line {
+    flex-grow: 1;
+    height: 1px;
+    background-color: #d4b57b;
+}
+
+.divider-dot {
+    width: 6px;
+    height: 6px;
+    background-color: #d4b57b;
+    border-radius: 50%;
+    margin-left: 8px;
+}
+
+.info-description {
+    font-size: 12px;
+    line-height: 1.5;
+    color: #422E1A;
+    margin-bottom: 15px;
+    text-align: left;
+    max-width: 300px;
+}
+
+.connect-btn {
+    display: block;
+    width: 100%;
+    max-width: 240px;
+    margin: 0 auto;
+    background: linear-gradient(180deg, #f7c54d 0%, #d69528 100%);
+    color: #422E1A;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 15px 20px;
+    border: 2px solid #8c5f1f;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.4), 
+        inset 0 -4px 0 rgba(0, 0, 0, 0.2),     
+        0 4px 6px rgba(0, 0, 0, 0.3);
+    transition: all 0.1s ease;
+}
+
+.connect-btn:active {
+    transform: translateY(4px);
+    box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.2),
+        inset 0 -2px 0 rgba(0, 0, 0, 0.2),
+        0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.connect-btn:hover {
+    background: linear-gradient(180deg, #ffd166 0%, #e5a538 100%);
+}
+
+.character-stats__container {
+    background-image: url(../Sprites/StatsBg.png);
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    width: 400px;
+    height: 400px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Pixar One;
+}
+
+.stats-content {
+    width: 300px;
+    padding: 65px 40px 50px 45px;
+    display: flex;
+    flex-direction: column;
+}
+
+.stats-title {
+    text-align: center;
+    color: #F2E2B9;
+    font-size: 20px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 0px rgba(0, 0, 0, 0.6);
+}
+
+.stats-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.stat-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.stat-row:nth-child(2) { position: relative; top: 2px; }
+.stat-row:nth-child(3) { position: relative; top: 5px; }
+.stat-row:nth-child(4) { position: relative; top: 13px; }
+.stat-row:nth-child(5) { position: relative; top: 24px; }
+
+.stat-icon {
+    width: 20px;
+}
+
+.stat-name {
+    color: #F2E2B9;
+    font-size: 11px;
+    width: 100px;
+    flex-shrink: 0;
+    text-shadow: 1px 1px 0px rgba(0, 0, 0, 0.8);
+}
+
+.stat-bar {
+    flex-grow: 1;
+    height: 14px;
+    background-color: rgba(0, 0, 0, 0.4);
+    border: 2px solid #8a7a6d;
+    border-radius: 3px;
+    position: relative;
+    overflow: hidden;
+}
+
+.stat-fill {
+    height: 100%;
+    background: linear-gradient(180deg, #ffcf4d 0%, #e58e1a 100%);
+    border-right: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.character-skills__container {
+    padding: 65px 0 80px 0;
+    text-align: center;
+}
+
+.skills-img__container {
+    display: flex;
+    justify-content: center;
+}
+
+.character-journey__container {
+    font-family: Pixar One;
+    padding: 65px 0 80px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.journey-balka {
+    position: relative;
+    z-index: 3;
+}
+
+.journey-box__container {
+    display: flex;
+    justify-content: center;
+    position: relative;
+    top: -35px;
+    z-index: 2;
+}
+
+.journey-img__container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.journey-box {
+    background-image: url(../Sprites/Pergament.png);
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    width: 300px;
+    height: 350px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.journey-box-title {
+    text-align: center;
+    font-size: 22px;
+    font-weight: 800;
+    color: #422E1A;
+    margin-bottom: 15px;
+}
+
+.journey-box-desc {
+    text-align: center;
+    font-size: 17px;
+    font-weight: 400;
+    color: #6b4e31;
+    margin-bottom: 15px;
+}
+
+.character-beyond__container {
+    font-family: Pixar One;
+    padding: 65px 0 130px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.beyond-img__container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0;
+}
+
+.beyond-box__container {
+    display: flex;
+    justify-content: center;
+}
+
+.beyond-box {
+    background-image: url(../Sprites/BeyondBg.png);
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    width: 360px;
+    height: 360px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.beyond-box-title {
+    text-align: center;
+    font-size: 22px;
+    font-weight: 800;
+    color: #422E1A;
+    margin-bottom: 15px;
+}
+
+.beyond-box-desc {
+    text-align: center;
+    font-size: 17px;
+    font-weight: 400;
+    color: #6b4e31;
+    margin-bottom: 15px;
+}
+
+.title-decoration,
+.about-choose__container .title-decoration {
+    display: flex;
+    align-items: center;
+    gap: 60px;
+}
+
+.title-decoration img:nth-child(1),
+.about-choose__container .title-decoration img:nth-child(1) {
+    transform: scaleX(-1);
+}
+
+.footer__container.about-footer {
+    position: relative;
+    margin-top: 0;
+    margin-bottom: -1140px;
+}
+
+@media (max-width: 480px) {
+    .character-info__content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .info-list {
+        max-width: 80%;
+    }
+
+    .info-description {
+        width: 80%;
+    }
+
+    .stats-content {
+        display: flex;  
+        align-items: center;
+    }
+
+    .stats-list {
+        width: 85%;
+    }
+}

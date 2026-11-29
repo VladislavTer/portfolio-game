@@ -1,0 +1,805 @@
+
+body {
+    background-image: url("../Sprites/BgBody.png");
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: 0 736px;
+}
+
+.works-hero-section {
+    width: 100%;
+    height: 736px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 60px;
+    background-image: url("../Sprites/about-hero-section.png");
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+.works-hero-section header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.works-hero-section .header__container {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    position: relative;
+    top: -20px;
+}
+
+.works-hero-section header .social-network__container {
+    position: relative;
+    top: -8px;
+}
+
+.works-hero-section .header-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+}
+
+.works-hero-section .menu .menu-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.works-hero-section .menu .menu-list .menu-item {
+    width: 300px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-size: contain;
+    background-repeat: no-repeat;
+    color: #F2E2B9;
+    font-family: "Pixar One", monospace;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.works-hero-section .menu .menu-list .menu-item:nth-child(1) {
+    background-image: url("../Sprites/AboutMeLinkBg.svg");
+}
+
+.works-hero-section .menu .menu-list .menu-item:nth-child(2) {
+    background-image: url("../Sprites/MyWorksLinkBg.svg");
+}
+
+.works-hero-section .menu-item a {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: inherit;
+    text-decoration: none;
+}
+
+.works-hero-section .choose__container {
+    position: relative;
+    left: 125px;
+}
+
+.works-hero-section .header-contacts__container {
+    width: 480px;
+    height: 130px;
+    position: relative;
+    left: 105px;
+    background-image: url("../Sprites/ContactsLinkBg.png");
+    background-size: contain;
+    background-repeat: no-repeat;
+}
+
+.works-hero-section .header-contacts__container .contacts-link {
+    position: absolute;
+    margin-left: 85px;
+    color: #F2E2B9;
+    font-family: "Pixar One", monospace;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.works-hero-section .header-contacts__container .contacts-link:nth-child(1) {
+    top: 40px;
+}
+
+.works-hero-section .header-contacts__container .contacts-link:nth-child(2) {
+    top: 80px;
+}
+
+.works-content {
+    position: relative;
+    width: 100%;
+    margin-top: -80px;
+    isolation: isolate;
+    box-sizing: border-box;
+    background-image: url("../Sprites/lian-sides-seamless.png");
+    background-repeat: repeat-y;
+    background-position: center top;
+    background-size: 100% auto;
+}
+
+.works-content::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 0;
+    width: 100%;
+    aspect-ratio: 1740 / 887;
+    background-image: url("../Sprites/lian-ramka-top.png");
+    background-repeat: no-repeat;
+    background-position: center top;
+    background-size: 100% auto;
+    -webkit-mask-image: linear-gradient(
+        to bottom,
+        #000 0%,
+        #000 34%,
+        transparent 64%
+    );
+    mask-image: linear-gradient(
+        to bottom,
+        #000 0%,
+        #000 34%,
+        transparent 64%
+    );
+    pointer-events: none;
+}
+
+.works-content > section {
+    position: relative;
+    z-index: 1;
+    top: auto;
+    width: 100%;
+    margin: 0;
+    box-sizing: border-box;
+    background: none;
+}
+
+.works-featured__container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 260px 40px 65px;
+}
+
+.works-tech__container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 65px 40px 80px;
+}
+
+.works-other__container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 65px 40px 130px;
+    font-family: "Pixar One", monospace;
+}
+
+.works-title__container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 15px;
+    text-align: center;
+    font-family: "Pixar One", monospace;
+}
+
+.title-decoration {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 60px;
+}
+
+.title-decoration img:nth-child(1) {
+    transform: scaleX(-1);
+}
+
+.works-main-title,
+.works-tech-title,
+.works-other-title {
+    margin: 0 0 15px;
+    color: #FC9D3F;
+    font-size: 60px;
+    font-weight: 800;
+    line-height: 1.2;
+    text-align: center;
+}
+
+.works-subtitle {
+    color: #422E1A;
+    font-size: 25px;
+    text-align: center;
+}
+
+.works-tech-subtitle,
+.works-other-subtitle {
+    color: #422E1A;
+    font-size: 15px;
+    text-align: center;
+}
+
+.filtration__container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.filtration-btn {
+    min-height: 65px;
+    padding: 20px 60px;
+    border: none;
+    background-image: url("../Sprites/FilterBg.png");
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    background-position: center;
+    color: #F2E2B9;
+    font-family: "Pixar One", monospace;
+    font-size: 18px;
+    cursor: pointer;
+    transition:
+        filter 0.2s ease,
+        transform 0.2s ease;
+}
+
+.filtration-btn:hover {
+    filter: brightness(1.12);
+    transform: translateY(-2px);
+}
+
+.filtration-btn.active-filtr-btn {
+    background-image: url("../Sprites/FilterActive.png");
+    color: #422E1A;
+}
+
+.works-featured__container .works-project__container {
+    width: min(1320px, 100%);
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 24px;
+    margin: 45px auto 0;
+}
+
+.work-card {
+    min-width: 0;
+    min-height: 480px;
+    display: flex;
+    flex-direction: column;
+    padding: 28px 30px 32px;
+    box-sizing: border-box;
+    background-image: url("../Sprites/CardBg/CardTosmart.png");
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    background-position: center;
+    color: #F2E2B9;
+    font-family: "Pixar One", monospace;
+    transition: transform 0.2s ease;
+}
+
+.work-card:nth-child(2) {
+    background-image: url("../Sprites/CardBg/CardPortfolio.png");
+}
+
+.work-card:nth-child(3) {
+    background-image: url("../Sprites/CardBg/CardVSE.png");
+}
+
+.work-card:nth-child(4) {
+    background-image: url("../Sprites/CardBg/CardDesign.png");
+}
+
+.work-card:nth-child(5) {
+    background-image: url("../Sprites/CardBg/CardEntro.png");
+}
+
+.work-card:nth-child(6) {
+    background-image: url("../Sprites/CardBg/CardDesign2.png");
+}
+
+.work-card:nth-child(7) {
+    background-image: url("../Sprites/CardBg/CardPhotographer.png");
+}
+
+.work-card:nth-child(8) {
+    background-image: url("../Sprites/CardBg/CardKera.png");
+}
+
+.work-card:nth-child(9) {
+    background-image: url("../Sprites/CardBg/CardSchool.png");
+}
+
+.work-card:nth-child(10) {
+    background-image: url("../Sprites/CardBg/CardReform.png");
+}
+
+.work-card:hover {
+    transform: translateY(-5px);
+}
+
+.work-card__preview {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    flex-shrink: 0;
+    background: transparent;
+}
+
+.work-card__content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+    padding: 15px 4px 0;
+}
+
+.work-card__content h3 {
+    margin: 0 0 12px;
+    color: #FFCF63;
+    font-size: 18px;
+    line-height: 1.3;
+}
+
+.work-card__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 15px;
+}
+
+.work-card__tags span {
+    padding: 5px 7px;
+    border: 1px solid #8C7145;
+    border-radius: 4px;
+    background: #413322;
+    color: #F2E2B9;
+    font-size: 10px;
+}
+
+.work-card__content p {
+    flex-grow: 1;
+    margin: 0 0 18px;
+    color: #F2E2B9;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.card-button__container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-top: auto;
+}
+
+.work-card__button {
+    display: block;
+    width: 80%;
+    padding: 13px 10px;
+    box-sizing: border-box;
+    border: 2px solid #70410F;
+    border-radius: 5px;
+    background: linear-gradient(
+        180deg,
+        #FFD66C 0%,
+        #F6B539 48%,
+        #D88920 100%
+    );
+    box-shadow:
+        inset 0 2px 0 rgba(255, 255, 255, 0.5),
+        inset 0 -3px 0 rgba(75, 35, 0, 0.28),
+        0 3px 0 #452B13;
+    color: #36220F;
+    font-family: "Pixar One", monospace;
+    font-size: 13px;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: filter 0.15s ease;
+}
+
+.work-card__button:hover:not(:disabled) {
+    filter: brightness(1.12);
+}
+
+.work-card__button:disabled {
+    background: #6A5942;
+    color: #D3C4A7;
+    cursor: not-allowed;
+    opacity: 0.8;
+}
+
+.tech-img__container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    padding: 35px 20px 80px;
+    box-sizing: border-box;
+}
+
+.works-book {
+    position: relative;
+    width: min(1080px, 100%);
+    aspect-ratio: 1.65;
+    background-image: url("../Sprites/BookWorks.png");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    color: #422E1A;
+    font-family: "Pixar One", monospace;
+}
+
+.works-book__pages {
+    position: absolute;
+    inset: 11% 9% 20%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8%;
+}
+
+.works-book__page {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 5% 4%;
+    text-align: center;
+    overflow: hidden;
+}
+
+.works-book__number {
+    margin-bottom: 8px;
+    color: #8A6137;
+    font-size: clamp(10px, 1vw, 15px);
+}
+
+.works-book__title {
+    margin: 0 0 12px;
+    color: #422E1A;
+    font-size: clamp(12px, 1.6vw, 22px);
+    line-height: 1.3;
+}
+
+.works-book__image {
+    width: 85%;
+    aspect-ratio: 16 / 9;
+    flex-shrink: 0;
+    margin-bottom: 12px;
+    border: 2px solid #A78350;
+    background: rgba(126, 94, 53, 0.08);
+}
+
+.works-book__description {
+    width: 100%;
+    margin: 0 0 12px;
+    color: #5B4028;
+    font-size: clamp(9px, 0.95vw, 13px);
+    line-height: 1.5;
+}
+
+.works-book__tags {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    margin-top: auto;
+}
+
+.works-book__tags span {
+    padding: 4px 6px;
+    border: 1px solid #B18B58;
+    background: rgba(183, 144, 89, 0.15);
+    color: #5B4028;
+    font-size: clamp(8px, 0.8vw, 11px);
+}
+
+.works-book__controls {
+    position: absolute;
+    left: 50%;
+    bottom: 2%;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    transform: translateX(-50%);
+}
+
+.works-book__arrow {
+    width: 48px;
+    height: 42px;
+    border: 2px solid #795021;
+    border-radius: 6px;
+    background: linear-gradient(#FFD76F, #D79228);
+    box-shadow: 0 3px 0 #6B431B;
+    color: #432B13;
+    font-family: inherit;
+    font-size: 18px;
+    cursor: pointer;
+    transition: transform 0.15s;
+}
+
+.works-book__arrow:hover:not(:disabled) {
+    transform: translateY(-2px);
+}
+
+.works-book__arrow:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.works-book__counter {
+    min-width: 60px;
+    color: #F2E2B9;
+    font-size: 14px;
+    text-align: center;
+    text-shadow: 1px 2px 2px #372515;
+}
+
+.works-book__pages.is-turning {
+    animation: bookTurn 0.35s ease;
+}
+
+@keyframes bookTurn {
+    0% {
+        opacity: 0.3;
+        transform: translateX(8px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.works-other-subtitle {
+    margin-bottom: 60px;
+}
+
+.other-img__container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0;
+}
+
+.other-box__container {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+}
+
+.other-box {
+    width: 360px;
+    height: 330px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background-image: url("../Sprites/OtherBoxBg.png");
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+}
+
+.other-box-title {
+    margin-bottom: 15px;
+    color: #F2E2B9;
+    font-size: 22px;
+    font-weight: 800;
+    text-align: center;
+}
+
+.other-box-desc {
+    margin-bottom: 15px;
+    color: #D3C4A7;
+    font-size: 17px;
+    font-weight: 400;
+    line-height: 1.5;
+    text-align: center;
+}
+
+.footer__container.works-footer {
+    position: relative;
+    margin-top: 0;
+    margin-bottom: 0;
+}
+
+@media (max-width: 1199px) {
+    .works-featured__container {
+        padding: 180px 24px 55px;
+    }
+
+    .works-tech__container {
+        padding: 55px 24px 65px;
+    }
+
+    .works-other__container {
+        padding: 55px 24px 100px;
+    }
+
+    .works-featured__container .works-project__container {
+        width: min(900px, 100%);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+    .filtration__container {
+        gap: 12px;
+    }
+
+    .filtration-btn {
+        padding: 16px 30px;
+        font-size: 15px;
+    }
+
+    .other-box__container {
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 900px) {
+    .works-book__pages {
+        inset: 11% 9% 22%;
+        gap: 5%;
+    }
+
+    .works-book__page {
+        padding: 3%;
+    }
+
+    .works-book__image {
+        width: 90%;
+    }
+}
+
+@media (max-width: 767px) {
+    .works-featured__container {
+        padding: 120px 16px 35px;
+    }
+
+    .works-tech__container {
+        padding: 35px 12px 50px;
+    }
+
+    .works-other__container {
+        padding: 40px 12px 80px;
+    }
+
+    .works-featured__container .works-project__container {
+        width: min(440px, 100%);
+        grid-template-columns: 1fr;
+        gap: 18px;
+        margin-top: 30px;
+    }
+
+    .work-card {
+        min-height: 440px;
+        padding: 24px 28px 28px;
+    }
+
+    .work-card__content h3 {
+        font-size: 16px;
+    }
+
+    .work-card__content p {
+        font-size: 12px;
+    }
+
+    .works-main-title,
+    .works-tech-title,
+    .works-other-title {
+        font-size: clamp(22px, 6vw, 38px);
+    }
+
+    .works-subtitle {
+        font-size: 15px;
+    }
+
+    .works-tech-subtitle,
+    .works-other-subtitle {
+        font-size: 12px;
+    }
+
+    .title-decoration {
+        gap: 15px;
+    }
+
+    .title-decoration img {
+        max-width: 45px;
+    }
+
+    .filtration-btn {
+        min-height: 50px;
+        padding: 12px 20px;
+        font-size: 12px;
+    }
+
+    .other-box {
+        width: min(360px, 100%);
+    }
+}
+
+@media (max-width: 600px) {
+    .tech-img__container {
+        padding: 20px 8px 75px;
+    }
+
+    .works-book {
+        min-width: 0;
+    }
+
+    .works-book__pages {
+        inset: 10% 8% 25%;
+        gap: 3%;
+    }
+
+    .works-book__page {
+        padding: 2%;
+    }
+
+    .works-book__title {
+        margin-bottom: 5px;
+        font-size: clamp(8px, 2.5vw, 13px);
+    }
+
+    .works-book__image {
+        margin-bottom: 5px;
+        border-width: 1px;
+    }
+
+    .works-book__description {
+        font-size: clamp(7px, 1.8vw, 10px);
+        line-height: 1.3;
+    }
+
+    .works-book__tags span {
+        padding: 2px;
+        font-size: 7px;
+    }
+
+    .works-book__controls {
+        bottom: -46px;
+        gap: 14px;
+    }
+
+    .works-book__arrow {
+        width: 40px;
+        height: 35px;
+        font-size: 15px;
+    }
+
+    .works-book__counter {
+        font-size: 12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .work-card,
+    .filtration-btn {
+        transition: none;
+    }
+
+    .works-book__pages.is-turning {
+        animation: none;
+    }
+}
+
+@media (max-width: 768px) {
+    .works-featured__container {
+        background: none;
+    }
+}

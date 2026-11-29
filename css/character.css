@@ -1,0 +1,166 @@
+/* ============================================================
+   ЭКРАН ВЫБОРА ПЕРСОНАЖА (screen-character)
+   Исправлено: адаптивность для ПК и ноутбуков, 
+   центрирование элементов, пропорциональные размеры.
+   ============================================================ */
+
+#screen-character {
+    position: relative;
+    width: 100%;
+    max-width: 100%;
+    /* Убираем жесткую высоту 850px, задаем пропорции как у фона */
+    aspect-ratio: 16 / 9; 
+    max-height: 100vh;
+    /* Заменили contain на cover, чтобы фон заполнял весь блок без пустых полос */
+    background-image: url(../Sprites/BgChoose.png);
+    background-size: cover; 
+    background-position: center;
+    background-repeat: no-repeat;
+    margin: 0 auto; /* Центрируем сам экран */
+    overflow: hidden;
+}
+
+/* Кнопка "Назад" */
+.arrow-back {
+    position: absolute;
+    top: 3%;
+    left: 2%;
+    width: clamp(30px, 4vw, 60px);
+    height: auto;
+    cursor: pointer;
+    z-index: 10;
+}
+
+/* Контейнер для пьедесталов */
+.stoves_container {
+    position: absolute;
+    left: 0;
+    /* Привязка по вертикали в процентах от высоты */
+    bottom: 25%; 
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    gap: clamp(15px, 3vw, 40px);
+    z-index: 2;
+}
+
+/* Контейнер для имен персонажей */
+.character-name__container {
+    width: 100%;
+    position: absolute;
+    left: 0;
+    bottom: 32%; /* Подняли выше, чтобы не перекрывать кнопку Continue */
+    display: flex;
+    justify-content: center;
+    z-index: 3;
+}
+
+.name-wrapper {
+    /* Ширина подстраивается под размер экрана, ограничена максимумом */
+    width: clamp(280px, 40vw, 450px); 
+    display: flex;
+    justify-content: space-between;
+    padding: 0 20px;
+}
+
+.character-name {
+    font-size: clamp(14px, 1.8vw, 20px);
+    color: #422e1a;
+    font-family: Pixar One;
+    white-space: nowrap;
+}
+
+.character-name:nth-child(2) {
+    margin-right: -14px;
+}
+
+/* Контейнер для кнопки Continue */
+.continue-btn__container {
+    width: 100%;
+    position: absolute;
+    left: 0;
+    bottom: 12%; /* Привязка к низу в процентах */
+    display: flex;
+    justify-content: center;
+    z-index: 4;
+}
+
+#btn-continue {
+    background-image: url(../Sprites/ButtonContinue.png);
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    background-position: center;
+    /* Убрали vmin в пользу clamp для стабильности на широких экранах */
+    width: clamp(250px, 30vw, 400px);
+    height: clamp(60px, 8vw, 100px);
+    font-family: 'Pixar One', system-ui, sans-serif;
+    font-size: clamp(20px, 2.5vw, 32px);
+    text-align: center;
+    color: #422e1a;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.1s ease;
+}
+
+#btn-continue:active {
+    transform: scale(0.95);
+}
+
+/* Общие стили для персонажей */
+.character {
+    position: absolute;
+    bottom: 280px;
+    z-index: 1;
+    pointer-events: none;
+}
+
+#stove_container-2 {
+    display: none;
+}
+
+.character img {
+    /* Масштабируем размер самих персонажей */
+    width: clamp(60px, 8vw, 110px); 
+    height: auto;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+}
+
+/* Позиционирование персонажей относительно центра */
+.char-left-1 {
+    left: 30%; /* Вместо жестких 580px */
+    bottom: 35%; /* Привязка к высоте */
+}
+
+.char-right-1 {
+    right: 30%; /* Вместо жестких 570px */
+    bottom: 35%;
+}
+
+/* ============================================================
+   Специфичные настройки для разных разрешений
+   ============================================================ */
+
+/* Ноутбуки (1366x768, 1440x900) */
+@media (min-width: 992px) and (max-width: 1600px) {
+    .char-left-1 {
+        left: 28%;
+    }
+    .char-right-1 {
+        right: 28%;
+    }
+}
+
+/* Большие ПК (1920px+) */
+@media (min-width: 1920px) {
+    #screen-character {
+        max-height: 1080px; /* Чтобы не растягивалось на 4K мониторах */
+    }
+
+    .char-left-1 {
+        left: 32%;
+    }
+    .char-right-1 {
+        right: 32%;
+    }
+}

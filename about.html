@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8"/>
+        <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+        <link href="./Sprites/favicon.png" rel="shortcut icon" sizes="96x96" type="image/x-icon"/>
+        <link href="./css/style.css" rel="stylesheet"/>
+        <link href="./css/about.css" rel="stylesheet"/>
+        <title>Portfolio Game | Обо мне</title>
+        <link href="./css/responsive.css" rel="stylesheet"/>
+        <script defer src="./js/site.js"></script>
+    </head>
+    <body data-page="about" id="top">
+        <div class="about-hero-section">
+            <header>
+                <img alt="Логотип" class="logo" src="./Sprites/logo.svg" width="360"/>
+                <div class="header__container">
+                    <div aria-label="Language / Язык" class="language-switch" role="group">
+                        <button aria-label="Переключить на русский" aria-pressed="false" class="language-button" data-lang="ru" type="button">RU</button>
+                        <button aria-label="Switch to English" aria-pressed="false" class="language-button" data-lang="en" type="button">EN</button>
+                    </div>
+                    <div class="social-network__container">
+                        <img alt="Ссылка на vk" class="social-network" src="./Sprites/vk-icon.svg" width="80"/>
+                        <img alt="Ссылка на Телеграм" class="social-network" src="./Sprites/tg-icon.svg" width="80"/>
+                        <img alt="Ссылка на Ватсап" class="social-network" src="./Sprites/wt-icon.svg" width="80"/>
+                    </div>
+                    <button
+                        aria-controls="burger-menu"
+                        aria-expanded="false"
+                        aria-label="Открыть меню"
+                        class="burger-btn"
+                        id="burger-btn"
+                        type="button"
+                    >
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                </div>
+            </header>
+
+            <div class="burger-overlay" id="burger-overlay" hidden></div>
+            <aside
+                aria-hidden="true"
+                aria-label="Мобильное меню"
+                class="burger-menu"
+                id="burger-menu"
+            >
+                <nav class="burger-menu__nav">
+                    <ul class="burger-menu__list">
+                        <li class="menu-item">
+                            <a data-en="Home" data-ru="Главная" href="./index.html">Home</a>
+                        </li>
+                        <li class="menu-item">
+                            <a data-en="My Works" data-ru="Мои работы" href="./works.html">My Works</a>
+                        </li>
+                    </ul>
+                </nav>
+
+                <div class="burger-menu__social social-network__container">
+                    <img alt="Ссылка на vk" class="social-network" src="./Sprites/vk-icon.svg" width="80"/>
+                    <img alt="Ссылка на Телеграм" class="social-network" src="./Sprites/tg-icon.svg" width="80"/>
+                    <img alt="Ссылка на Ватсап" class="social-network" src="./Sprites/wt-icon.svg" width="80"/>
+                </div>
+
+                <div class="burger-menu__contacts header-contacts__container">
+                    <a class="contacts-link" href="tel:89101745238">8 (910) 174-52-38</a>
+                    <a class="contacts-link" href="mailto:silaewvlad@mail.ru">silaewvlad@mail.ru</a>
+                </div>
+            </aside>
+
+            <div class="header-bottom">
+                <nav class="menu">
+                    <ul class="menu-list">
+                        <li class="menu-item" data-en="Home" data-ru="Главная">
+                            <a data-en="Home" data-ru="Главная" href="./index.html">Home</a>
+                        </li>
+                        <li class="menu-item" data-en="My Works" data-ru="Мои работы">
+                            <a data-en="My Works" data-ru="Мои работы" href="./works.html">My Works</a>
+                        </li>
+                    </ul>
+                </nav>
+                <div class="choose__container">
+                    <img alt="Изображение главного героя с декоративными элементами" class="choose" src="./Sprites/character_typing_animated.gif" width="400"/>
+                </div>
+                <div class="header-contacts__container">
+                    <a class="contacts-link" href="tel:89101745238">8 (910) 174-52-38</a>
+                    <a class="contacts-link" href="mailto:silaewvlad@mail.ru">silaewvlad@mail.ru</a>
+                </div>
+            </div>
+        </div>
+
+        <main class="about-content">
+            <section class="character-profile__container">
+                <div class="character-title__container">
+                    <div class="title-decoration">
+                        <img alt="Декорация заголовка" src="./Sprites/title-decoration.svg"/>
+                        <h1 class="character-profile-title" data-en="01. CHARACTER PROFILE" data-ru="01. ПРОФИЛЬ ПЕРСОНАЖА">
+                            01. CHARACTER PROFILE
+                        </h1>
+                        <img alt="Декорация заголовка" src="./Sprites/title-decoration.svg"/>
+                    </div>
+                    <h3 class="character-profile-subtitle" data-en="BASIC INFORMATION ABOUT ME" data-ru="ОСНОВНАЯ ИНФОРМАЦИЯ ОБО МНЕ">
+                        BASIC INFORMATION ABOUT ME
+                    </h3>
+                </div>
+                <div class="character-profile_info__container">
+                    <div class="character-img__container">
+                        <img alt="" id="casual-avatar" src="./Sprites/IdlleGirl/1.png"/>
+                    </div>
+                    <div class="character-info__container">
+                        <div class="character-info__content">
+                            <div class="info-list">
+                                <div class="info-row">
+                                    <span class="info-label" data-en="NAME:" data-ru="ИМЯ:">NAME:</span><span class="info-value">VLADISLAV</span>
+                                </div>
+                                <div class="info-row">
+                                    <span class="info-label" data-en="CLASS:" data-ru="КЛАСС:">CLASS:</span><span class="info-value" data-en="SOFTWARE DEVELOPER" data-ru="РАЗРАБОТЧИК ПО">SOFTWARE DEVELOPER</span>
+                                </div>
+                                <div class="info-row">
+                                    <span class="info-label" data-en="AGE:" data-ru="ВОЗРАСТ:">AGE:</span><span class="info-value" data-en="20 YEARS" data-ru="20 ЛЕТ">20 YEARS</span>
+                                </div>
+                                <div class="info-row">
+                                    <span class="info-label" data-en="LOCATION:" data-ru="МЕСТО:">LOCATION:</span><span class="info-value" data-en="EARTH 🌍" data-ru="ЗЕМЛЯ 🌍">EARTH 🌍</span>
+                                </div>
+                                <div class="info-row">
+                                    <span class="info-label" data-en="SPECIALIZATION:" data-ru="СПЕЦИАЛИЗАЦИЯ:">SPECIALIZATION:</span><span class="info-value" data-en="WEB DEVELOPMENT" data-ru="ВЕБ-РАЗРАБОТКА">WEB DEVELOPMENT</span>
+                                </div>
+                                <div class="info-row">
+                                    <span class="info-label" data-en="STYLE:" data-ru="СТИЛЬ:">STYLE:</span><span class="info-value" data-en="PIXEL ART &amp; INTERACTIVE UI" data-ru="ПИКСЕЛЬ-АРТ И ИНТЕРАКТИВНЫЙ UI">PIXEL ART &amp; INTERACTIVE UI</span>
+                                </div>
+                            </div>
+                            <div class="divider">
+                                <span class="divider-line"></span><span class="divider-dot"></span>
+                            </div>
+                            <p class="info-description" data-en="I'm a software developer who loves creating interactive web experiences, pixel art interfaces and small game-like details. I enjoy turning ideas into functional and beautiful products." data-ru="Я разработчик программного обеспечения. Люблю создавать интерактивные сайты, пиксельные интерфейсы и небольшие игровые детали. Мне нравится превращать идеи в удобные и красивые продукты.">
+                                I'm a software developer who loves creating interactive web experiences, pixel art interfaces and small game-like details. I enjoy turning ideas into functional and beautiful products.
+                            </p>
+                            <button class="connect-btn" data-action="contact" data-en="LET'S CONNECT" data-ru="СВЯЗАТЬСЯ СО МНОЙ">LET'S CONNECT</button>
+                        </div>
+                    </div>
+                    <div class="character-stats__container">
+                        <div class="stats-content">
+                            <h2 class="stats-title" data-en="MY STATS" data-ru="МОИ ХАРАКТЕРИСТИКИ">
+                                MY STATS
+                            </h2>
+                            <div class="stats-list">
+                                <div class="stat-row">
+                                    <img class="stat-icon" src="./Sprites/icons/hearth-icon.png"><span class="stat-name" data-en="CREATIVITY" data-ru="КРЕАТИВНОСТЬ">CREATIVITY</span>
+                                    <div class="stat-bar">
+                                        <div class="stat-fill" style="width: 85%;"></div>
+                                    </div>
+                                </div>
+                                <div class="stat-row">
+                                    <img class="stat-icon" src="./Sprites/icons/shesterenka-icon.png"><span class="stat-name" data-en="LOGIC" data-ru="ЛОГИКА">LOGIC</span>
+                                    <div class="stat-bar">
+                                        <div class="stat-fill" style="width: 90%;"></div>
+                                    </div>
+                                </div>
+                                <div class="stat-row">
+                                    <img class="stat-icon" src="./Sprites/icons/star-icon.png"><span class="stat-name" data-en="PERSISTENCE" data-ru="УПОРСТВО">PERSISTENCE</span>
+                                    <div class="stat-bar">
+                                        <div class="stat-fill" style="width: 75%;"></div>
+                                    </div>
+                                </div>
+                                <div class="stat-row">
+                                    <img class="stat-icon" src="./Sprites/icons/lamp-icon.png"><span class="stat-name" data-en="CURIOSITY" data-ru="ЛЮБОЗНАТЕЛЬНОСТЬ">CURIOSITY</span>
+                                    <div class="stat-bar">
+                                        <div class="stat-fill" style="width: 95%;"></div>
+                                    </div>
+                                </div>
+                                <div class="stat-row">
+                                    <img class="stat-icon" src="./Sprites/icons/leaf-icon.png"><span class="stat-name" data-en="COFFEE POWER" data-ru="СИЛА КОФЕ">COFFEE POWER</span>
+                                    <div class="stat-bar">
+                                        <div class="stat-fill" style="width: 100%;"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="character-skills__container">
+                <div class="character-title__container">
+                    <div class="title-decoration">
+                        <img alt="Декорация заголовка" src="./Sprites/title-decoration.svg"/>
+                        <h2 class="character-skills-title" data-en="02. SKILL INVENTORY" data-ru="02. МОИ НАВЫКИ">
+                            02. SKILL INVENTORY
+                        </h2>
+                        <img alt="Декорация заголовка" src="./Sprites/title-decoration.svg"/>
+                    </div>
+                    <h3 class="character-skills-subtitle" data-en="TOOLS AND TECHONOLOGIES I WORK WITH" data-ru="ИНСТРУМЕНТЫ И ТЕХНОЛОГИИ, С КОТОРЫМИ Я РАБОТАЮ">
+                        TOOLS AND TECHONOLOGIES I WORK WITH
+                    </h3>
+                </div>
+                <div class="skills-img__container">
+                    <img alt="" src="./Sprites/skills-tehn.png" width="650"/>
+                </div>
+            </section>
+
+            <section class="character-journey__container">
+                <div class="character-title__container">
+                    <div class="title-decoration">
+                        <img alt="Декорация заголовка" src="./Sprites/title-decoration.svg"/>
+                        <h2 class="character-journey-title" data-en="03. MY JOURNEY" data-ru="03. МОЙ ПУТЬ">
+                            03. MY JOURNEY
+                        </h2>
+                        <img alt="Декорация заголовка" src="./Sprites/title-decoration.svg"/>
+                    </div>
+                    <h3 class="character-journey-subtitle" data-en="MAIN MILESTONES ON MY PATH" data-ru="ОСНОВНЫЕ ЭТАПЫ МОЕГО ПУТИ">
+                        MAIN MILESTONES ON MY PATH
+                    </h3>
+                </div>
+                <div class="journey-img__container">
+                    <img alt="" class="journey-balka" src="./Sprites/balka.png" width="1000"/>
+                    <div class="journey-box__container">
+                        <div class="journey-box">
+                            <h3 class="journey-box-title">
+                                2022<br/> The beginning
+                            </h3>
+                            <p class="journey-box-desc">
+                                Started learning<br/> programming and <br/> web development. <br/> Discovered my <br/> passion for creating <br/> things on the web
+                            </p>
+                            <img alt="" class="journey-box-icon" src="./Sprites/icons/rostok.png" width="64"/>
+                        </div>
+                        <div class="journey-box">
+                            <h3 class="journey-box-title">
+                                2023<br/> first project
+                            </h3>
+                            <p class="journey-box-desc">
+                                Built my first<br/> serious projects <br/> and explored <br/> different <br/> technologies.
+                            </p>
+                            <img alt="" class="journey-box-icon" src="./Sprites/icons/map.png" width="64"/>
+                        </div>
+                        <div class="journey-box">
+                            <h3 class="journey-box-title">
+                                2024<br/> Level up
+                            </h3>
+                            <p class="journey-box-desc">
+                                Focused on<br/> JavaScript, Canvas <br/> interfaces. Started <br/> working on more <br/> complex ideas.
+                            </p>
+                            <img alt="" class="journey-box-icon" src="./Sprites/icons/stat.png" width="64"/>
+                        </div>
+                        <div class="journey-box">
+                            <h3 class="journey-box-title">
+                                NOW<br/> New adventures
+                            </h3>
+                            <p class="journey-box-desc">
+                                Continuing to<br/> developer my skills, <br/> create new projects <br/> and explore game <br/> development <br/> opportuinties.
+                            </p>
+                            <img alt="" class="journey-box-icon" src="./Sprites/icons/clock.png" width="64"/>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="character-beyond__container">
+                <div class="character-title__container">
+                    <div class="title-decoration">
+                        <img alt="Декорация заголовка" src="./Sprites/title-decoration.svg"/>
+                        <h2 class="character-beyond-title" data-en="04. BEYOND CODE" data-ru="04. ЗА ПРЕДЕЛАМИ КОДА">
+                            04. BEYOND CODE
+                        </h2>
+                        <img alt="Декорация заголовка" src="./Sprites/title-decoration.svg"/>
+                    </div>
+                    <h3 class="character-beyond-subtitle" data-en="THINGS that inspire me" data-ru="ТО, ЧТО МЕНЯ ВДОХНОВЛЯЕТ">
+                        THINGS that inspire me
+                    </h3>
+                </div>
+                <div class="beyond-img__container">
+                    <div class="beyond-box__container">
+                        <div class="beyond-box">
+                            <img alt="" class="beyond-box-icon" src="./Sprites/icons/books.png" width="80"/>
+                            <h3 class="beyond-box-title" data-en="LEARNING" data-ru="ОБУЧЕНИЕ">
+                                LEARNING
+                            </h3>
+                            <p class="beyond-box-desc">
+                                Exploring new<br/> technologies <br/> and ideas.
+                            </p>
+                        </div>
+                        <div class="beyond-box">
+                            <img alt="" class="beyond-box-icon" src="./Sprites/icons/derevo.png" width="80"/>
+                            <h3 class="beyond-box-title" data-en="NATURE" data-ru="ПРИРОДА">
+                                NATURE
+                            </h3>
+                            <p class="beyond-box-desc">
+                                Forests, mountains<br/> and peaceful <br/> atmosphere.
+                            </p>
+                        </div>
+                        <div class="beyond-box">
+                            <img alt="" class="beyond-box-icon" src="./Sprites/icons/cofee.png" width="80"/>
+                            <h3 class="beyond-box-title" data-en="COFFEE" data-ru="КОФЕ">
+                                COFFEE
+                            </h3>
+                            <p class="beyond-box-desc">
+                                Essential fuel<br/> for coding <br/> and creativity.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <div class="footer__container about-footer">
+            <div class="footer-top-decoration__container"></div>
+            <footer>
+                <h3 class="footer-subtitle" data-en="✦ Quest completed ✦" data-ru="✦ Квест завершён ✦">
+                    ✦ Quest completed ✦
+                </h3>
+                <h2 class="footer-title" data-en="Thanks for playing!" data-ru="Спасибо за игру!">
+                    Thanks for playing!
+                </h2>
+                <p class="footer-desc" data-en="The adventure does’t have to end here." data-ru="Приключение может продолжиться.">
+                    The adventure does’t have to end here.
+                </p>
+                <button class="footer-btn" data-action="works" data-en="My works" data-ru="Мои работы">My works</button>
+                <div class="social-network__container social-network__container-footer">
+                    <img alt="Ссылка на vk" class="social-network" src="./Sprites/vk-icon.svg" width="90"/>
+                    <img alt="Ссылка на Телеграм" class="social-network" src="./Sprites/tg-icon.svg" width="90"/>
+                    <img alt="Ссылка на Ватсап" class="social-network" src="./Sprites/wt-icon.svg" width="90"/>
+                </div>
+            </footer>
+        </div>
+
+        <script src="./js/about.js"></script>
+
+        <!-- Скрипт для бургер-меню -->
+        <script>
+            (function () {
+                const burgerBtn = document.getElementById('burger-btn');
+                const burgerMenu = document.getElementById('burger-menu');
+                const burgerOverlay = document.getElementById('burger-overlay');
+
+                if (!burgerBtn || !burgerMenu || !burgerOverlay) return;
+
+                function openMenu() {
+                    burgerMenu.classList.add('is-open');
+                    burgerOverlay.hidden = false;
+                    burgerOverlay.classList.add('is-visible');
+                    burgerBtn.classList.add('is-active');
+                    burgerBtn.setAttribute('aria-expanded', 'true');
+                    burgerMenu.setAttribute('aria-hidden', 'false');
+                    document.body.classList.add('burger-open');
+                }
+
+                function closeMenu() {
+                    burgerMenu.classList.remove('is-open');
+                    burgerOverlay.classList.remove('is-visible');
+                    burgerOverlay.hidden = true;
+                    burgerBtn.classList.remove('is-active');
+                    burgerBtn.setAttribute('aria-expanded', 'false');
+                    burgerMenu.setAttribute('aria-hidden', 'true');
+                    document.body.classList.remove('burger-open');
+                }
+
+                burgerBtn.addEventListener('click', () => {
+                    if (burgerMenu.classList.contains('is-open')) {
+                        closeMenu();
+                    } else {
+                        openMenu();
+                    }
+                });
+
+                burgerOverlay.addEventListener('click', closeMenu);
+
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape' && burgerMenu.classList.contains('is-open')) {
+                        closeMenu();
+                    }
+                });
+
+                burgerMenu.querySelectorAll('a').forEach((link) => {
+                    link.addEventListener('click', closeMenu);
+                });
+            })();
+        </script>
+    </body>
+</html>

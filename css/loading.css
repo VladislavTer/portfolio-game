@@ -1,0 +1,51 @@
+/* ============================================================
+   ЭКРАН ЗАГРУЗКИ (screen-loading)
+   Исправлено: адаптивность для ПК и ноутбуков, 
+   центрирование спрайта, пропорции фона.
+   ============================================================ */
+
+#screen-loading {
+    position: relative;
+    width: 100%;
+    max-width: 100%;
+    /* Убираем жесткую высоту 850px, задаем пропорции как у фона */
+    aspect-ratio: 16 / 9; 
+    max-height: 100vh;
+    /* Заменили contain на cover, чтобы фон заполнял весь блок */
+    background-image: url(../Sprites/BgLoading.png);
+    background-size: cover; 
+    background-position: center;
+    background-repeat: no-repeat;
+    margin: 0 auto; /* Центрируем сам экран */
+    overflow: hidden;
+}
+
+.loading-container {
+    width: 100%;
+    position: absolute;
+    left: 0;
+    /* Вместо жестких 420px привязываем к центру или нижней трети */
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+}
+
+#loading-sprite {
+    /* Масштабируем спрайт: от 200px на ноутбуках до 400px на ПК */
+    width: clamp(200px, 25vw, 400px);
+    height: auto;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+}
+
+/* ============================================================
+   Специфичные настройки для больших ПК (1920px+)
+   ============================================================ */
+@media (min-width: 1920px) {
+    #screen-loading {
+        max-height: 1080px; /* Ограничитель для 4K мониторов */
+    }
+}

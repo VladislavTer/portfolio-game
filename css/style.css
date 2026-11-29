@@ -1,0 +1,633 @@
+@import url('./reset.css');
+
+body {
+    min-height: 100vh;
+    background-image: url(../Sprites/BgBody.png);
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: -150px 736px;
+    overflow-x: hidden;
+}
+
+body.burger-open {
+    overflow: hidden;
+}
+
+button {
+    font-family: Pixar One;
+}
+
+.hero-section {
+    width: 100%;
+    height: 736px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 60px;
+    background-image: url(../Sprites/BgHeroSection.png);
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header__container {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+    position: relative;
+    top: -20px;
+}
+
+header .social-network__container {
+    position: relative;
+    top: -8px;
+}
+
+.burger-btn {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 40px;
+    height: 30px;
+    padding: 0;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    z-index: 1001;
+}
+
+.burger-btn span {
+    display: block;
+    width: 100%;
+    height: 4px;
+    background-color: #F2E2B9;
+    border-radius: 2px;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.burger-btn.is-active span:nth-child(1) {
+    transform: translateY(13px) rotate(45deg);
+}
+
+.burger-btn.is-active span:nth-child(2) {
+    opacity: 0;
+}
+
+.burger-btn.is-active span:nth-child(3) {
+    transform: translateY(-13px) rotate(-45deg);
+}
+
+.burger-menu {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: min(320px, 85vw);
+    height: 100vh;
+    padding: 100px 30px 40px;
+    background-color: #2a1d10;
+    box-shadow: -10px 0 30px rgba(0, 0, 0, 0.5);
+    transform: translateX(100%);
+    transition: transform 0.35s ease;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    overflow-y: auto;
+    visibility: hidden;
+    isolation: isolate; 
+}
+
+.burger-menu::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image: url(../Sprites/BgHeroSection.png);
+    background-size: cover;
+    background-position: center;
+    filter: blur(6px);
+    transform: scale(1.1); 
+    opacity: 0.7; 
+    pointer-events: none;
+}
+
+.burger-menu.is-open {
+    transform: translateX(0);
+    visibility: visible;
+}
+
+.burger-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 999;
+}
+
+.burger-overlay.is-visible {
+    opacity: 1;
+}
+
+.burger-menu__nav .burger-menu__list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.burger-menu__list .menu-item {
+    font-family: Pixar One;
+    font-size: 22px;
+    color: #F2E2B9;
+}
+
+.burger-menu__list .menu-item a {
+    color: #F2E2B9;
+    text-decoration: none;
+    display: block;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(242, 226, 185, 0.2);
+}
+
+.burger-menu__social.social-network__container {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    position: static;
+    top: 0;
+}
+
+.burger-menu__contacts.header-contacts__container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background: none;
+    width: auto;
+    height: auto;
+    position: static;
+    left: 0;
+    padding: 0;
+}
+
+.burger-menu__contacts .contacts-link {
+    font-family: Pixar One;
+    font-size: 16px;
+    color: #F2E2B9;
+    text-decoration: none;
+    margin: 0;
+    position: static;
+}
+
+/* ===== Остальные стили без изменений ===== */
+.header-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+}
+
+.menu .menu-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.menu .menu-list .menu-item {
+    font-family: Pixar One;
+    font-size: 20px;
+    cursor: pointer;
+    color: #F2E2B9;
+}
+
+.menu .menu-list .menu-item:nth-child(1) {
+    background-image: url(../Sprites/AboutMeLinkBg.svg);
+    background-size: contain;
+    background-repeat: no-repeat;
+    width: 300px;
+    height: 80px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.menu .menu-list .menu-item:nth-child(2) {
+    background-image: url(../Sprites/MyWorksLinkBg.svg);
+    background-size: contain;
+    background-repeat: no-repeat;
+    width: 300px;
+    height: 80px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.choose__container {
+    position: relative;
+    left: 125px;
+}
+
+.header-contacts__container {
+    background-image: url(../Sprites/ContactsLinkBg.png);
+    background-size: contain;
+    background-repeat: no-repeat;
+    width: 480px;
+    height: 130px;
+    position: relative;
+    left: 105px;
+}
+
+.header-contacts__container .contacts-link {
+    font-family: Pixar One;
+    font-size: 16px;
+    cursor: pointer;
+    color: #F2E2B9;
+    margin-left: 85px;
+    position: absolute;
+}
+
+.header-contacts__container .contacts-link:nth-child(1) {
+    top: 40px;
+}
+
+.header-contacts__container .contacts-link:nth-child(2) {
+    top: 80px;
+}
+
+.about-game__container {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+    position: relative;
+    top: -500px;
+    font-family: Pixar one;
+}
+
+.about-game-subtitle {
+    font-size: 25px;
+    color: #422E1A;
+    margin-bottom: 15px;
+}
+
+.about-game__container .title-decoration, .about-choose__container .title-decoration {
+    display: flex;
+    align-items: center;
+    gap: 60px;
+}
+
+.about-game__container .title-decoration img:nth-child(1), .about-choose__container .title-decoration img:nth-child(1) {
+    transform: scaleX(-1);
+}
+
+.about-game-title {
+    font-size: 60px;
+    font-weight: 800;
+    color: #FC9D3F;
+    margin-bottom: 30px;
+    width: 450px;
+}
+
+.about-game-desc {
+    font-size: 30px;
+    font-weight: 400;
+    color: #422E1A;
+    margin-bottom: 45px;
+    width: 1200px;
+}
+
+.about-game-desc span {
+    color: #FC9D3F;
+}
+
+.about-game-btn {
+    background-image: url(../Sprites/ButtonContinue.png);
+    width: 350px;
+    height: 90px;
+    font-size: 25px;
+    color: #422E1A;
+}
+
+#app {
+    position: relative;
+    width: 100%;
+    height: 850px;
+    overflow: hidden;
+}
+
+.screen {
+    position: absolute;
+    inset: 0;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.screen.active {
+    display: flex;
+}
+
+.char-card {
+    display: inline-block;
+    padding: 20px;
+    margin: 10px;
+    border: 2px solid #555;
+    cursor: pointer;
+}
+
+.char-card.selected {
+    border-color: gold;
+    background: rgba(255, 215, 0, 0.2);
+}
+
+#game-canvas {
+    background-image: url(../Sprites/Background.png);
+    background-size: cover;
+    background-repeat: no-repeat;
+    width: 100%;
+    height: 850px;
+    display: block;
+}
+
+.top-decoration-game {
+    width: 100%;
+    height: 520px;
+    background-image: url(../Sprites/top-decoration-game.png);
+    background-size: contain;
+    background-repeat: no-repeat;
+    position: relative;
+    top: 220px;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.bottom-decoration-game {
+    width: 100%;
+    height: 832px;
+    background-image: url(../Sprites/bottom-decoration-game.png);
+    background-size: cover;
+    background-repeat: no-repeat;
+    position: relative;
+    top: -80px;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.game-wrapper {
+    position: relative;
+    top: -700px;
+    width: 100%;
+    height: auto;
+}
+
+.book__container {
+    display: flex;
+    justify-content: center;
+    position: relative;
+    top: -1150px;
+}
+
+.about-choose__container {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+    position: relative;
+    top: -920px;
+    font-family: Pixar one;
+}
+
+.about-choose-subtitle {
+    font-size: 25px;
+    color: #422E1A;
+    margin-bottom: 15px;
+}
+
+.about-choose-title {
+    font-size: 60px;
+    font-weight: 800;
+    color: #FC9D3F;
+    margin-bottom: 30px;
+    width: 450px;
+}
+
+.about-choose-desc {
+    font-size: 30px;
+    font-weight: 400;
+    color: #422E1A;
+    margin-bottom: 45px;
+    width: 1200px;
+}
+
+.about-choose-desc span {
+    color: #FC9D3F;
+}
+
+.about-choose__container .choose__container {
+    margin-bottom: 50px;
+    left: 0;
+    display: flex;
+    gap: 30px;
+}
+
+.choose-wrapper {
+    display: flex;
+    gap: 20px;
+    max-width: 450px;
+}
+
+.choose-one__container, .choose-two__container {
+    background-image: url(../Sprites/choose-table.png);
+    background-size: contain;
+    background-repeat: no-repeat;
+    width: 600px;
+    height: 265px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.choose__container-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.choose__container-info .choose-name {
+    font-size: 25px;
+    color: #422E1A;
+    font-weight: 600;
+    text-align: left;
+}
+
+.choose__container-info .choose-desc {
+    font-size: 16px;
+    color: #422E1A;
+    font-weight: 400;
+    text-align: left;
+}
+
+.about-choose-btn {
+    background-image: url(../Sprites/ButtonContinue.png);
+    width: 350px;
+    height: 90px;
+    font-size: 25px;
+    color: #422E1A;
+}
+
+.footer__container {
+    position: relative;
+    margin-top: -510px;
+    margin-bottom: -1140px;
+}
+
+.footer-top-decoration__container {
+    width: 100%;
+    height: 640px;
+    background-image: url(../Sprites/footer-top-decoration.png);
+    background-size: cover;
+    position: absolute;
+    z-index: 2;
+    top: -360px;
+    left: 0;
+    pointer-events: none;
+}
+
+footer {
+    width: 100%;
+    height: 500px;
+    background-image: url(../Sprites/FooterBg.png);
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    background-position: center;
+    position: relative;
+    z-index: 1;
+    margin-bottom: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: Pixar One;
+}
+
+.footer-subtitle {
+    color: #f6e8aa;
+    font-size: 16px;
+    margin-bottom: 5px;
+    margin-top: 80px;
+}
+
+.footer-title {
+    color: #FC9D3F;
+    font-size: 25px;
+    margin-bottom: 20px;
+}
+
+.footer-desc {
+    color: #f6e8aa;
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+.footer-btn {
+    background-image: url(../Sprites/ButtonContinue.png);
+    background-size: cover;
+    width: 350px;
+    height: 90px;
+    font-size: 20px;
+    color: #422E1A;
+    margin-bottom: 20px;
+}
+
+.social-network__container-footer {
+    margin-bottom: 20px;
+}
+
+.footer-links__container {
+    margin-bottom: 40px;
+}
+
+.footer-links__container .footer-link {
+    color: #f6e8aa;
+}
+
+@media (max-width: 768px) {
+    .hero-section {
+        padding: 30px 20px;
+        height: auto;
+        min-height: 100vh;
+    }
+
+    header {
+        position: relative;
+    }
+
+    .logo {
+        width: 120px;
+        height: auto;
+    }
+
+    .header__container {
+        top: 0;
+        gap: 20px;
+        flex-direction: column;
+        align-items: end;
+    }
+
+    .choose__container .choose {
+        position: relative;
+        top: -50px;
+    }
+
+    /* Скрываем оригинальные блоки на мобильных */
+    .header__container > .social-network__container,
+    .header-bottom > .menu,
+    .header-bottom > .header-contacts__container {
+        display: none;
+    }
+
+    .language-switch { order: 1; }
+
+    /* Показываем бургер-кнопку */
+    .burger-btn {
+        display: flex;
+        order: 0;
+    }
+
+    .header-bottom {
+        flex-direction: column;
+        align-items: center;
+        gap: 30px;
+    }
+
+    .choose__container {
+        left: 0;
+    }
+
+    .choose__container .choose {
+        width: 280px;
+        height: auto;
+    }
+}
+
+@media (min-width: 769px) {
+    .burger-menu,
+    .burger-overlay {
+        display: none !important;
+    }
+}
+
+@media (min-width: 1920px) {
+    .bottom-decoration-game {
+        border: 1px solid red;
+        margin-top: -100px;
+    }
+}
