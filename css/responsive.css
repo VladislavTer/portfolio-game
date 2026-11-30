@@ -1213,7 +1213,7 @@ header {
 
     .bottom-decoration-game {
         height: clamp(832px, 50vw, 1040px);
-        top: 0;
+        top: -120px;
     }
 
     .book__container {
