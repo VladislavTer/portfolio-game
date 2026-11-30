@@ -4,7 +4,7 @@
 @font-face {
     font-family: 'Pixar One';
     src: url('../fonts/Pixar-One-Regular.otf') format('opentype');
-    font-weight: normal; /* или 400 */
+    font-weight: normal;
     font-style: normal;
     font-display: swap;
 }
@@ -13,7 +13,7 @@
 @font-face {
     font-family: 'Pixar One';
     src: url('../fonts/Pixar-One-Bold.otf') format('opentype');
-    font-weight: bold; /* или 700 */
+    font-weight: bold;
     font-style: normal;
     font-display: swap;
 }
@@ -32,9 +32,12 @@ body.burger-open {
 }
 
 button {
-    font-family: Pixar One;
+    font-family: 'Pixar One', sans-serif;
 }
 
+/* ============================================================
+   ОБЩИЕ СТИЛИ ДЛЯ ШАПКИ (на всех страницах)
+   ============================================================ */
 .hero-section {
     width: 100%;
     height: 736px;
@@ -67,6 +70,7 @@ header .social-network__container {
     top: -8px;
 }
 
+/* ===== Бургер-меню ===== */
 .burger-btn {
     display: none;
     flex-direction: column;
@@ -163,7 +167,7 @@ header .social-network__container {
 }
 
 .burger-menu__list .menu-item {
-    font-family: Pixar One;
+    font-family: 'Pixar One', sans-serif;
     font-size: 22px;
     color: #F2E2B9;
 }
@@ -176,6 +180,7 @@ header .social-network__container {
     border-bottom: 1px solid rgba(242, 226, 185, 0.2);
 }
 
+/* ===== Соцсети и контакты в бургер-меню ===== */
 .burger-menu__social.social-network__container {
     display: flex;
     gap: 15px;
@@ -187,25 +192,40 @@ header .social-network__container {
 .burger-menu__contacts.header-contacts__container {
     display: flex;
     flex-direction: column;
-    gap: 12px;
-    background: none;
-    width: auto;
-    height: auto;
-    position: static;
+    background-image: url(../Sprites/ContactsLinkBg.png);
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    width: 100%;
+    height: 100px;
+    position: relative;
     left: 0;
     padding: 0;
 }
 
-.burger-menu__contacts .contacts-link {
-    font-family: Pixar One;
-    font-size: 16px;
+/* Стили для ссылок */
+.burger-menu .header-contacts__container .contacts-link {
+    font-family: 'Pixar One', sans-serif;
+    font-size: 14px;
     color: #F2E2B9;
     text-decoration: none;
-    margin: 0;
-    position: static;
+    position: absolute;
+    left: 25%; /* Сдвиг вправо от иконок */
+    margin-left: 0 !important; 
+    white-space: nowrap;
+    line-height: 0.7; /* Убираем лишнюю высоту строки */
 }
 
-/* ===== Остальные стили без изменений ===== */
+/* Выравниваем телефон по иконке трубки */
+.burger-menu .header-contacts__container .contacts-link:nth-child(1) {
+    top: 33px !important; 
+}
+
+/* Выравниваем почту по иконке конверта */
+.burger-menu .header-contacts__container .contacts-link:nth-child(2) {
+    top: 65px !important; /* Чуть выше, чтобы не вылезать за рамку */
+}
+
+/* ===== Остальная часть шапки (Десктоп) ===== */
 .header-bottom {
     display: flex;
     justify-content: space-between;
@@ -219,7 +239,7 @@ header .social-network__container {
 }
 
 .menu .menu-list .menu-item {
-    font-family: Pixar One;
+    font-family: 'Pixar One', sans-serif;
     font-size: 20px;
     cursor: pointer;
     color: #F2E2B9;
@@ -263,7 +283,7 @@ header .social-network__container {
 }
 
 .header-contacts__container .contacts-link {
-    font-family: Pixar One;
+    font-family: 'Pixar One', sans-serif;
     font-size: 16px;
     cursor: pointer;
     color: #F2E2B9;
@@ -279,6 +299,9 @@ header .social-network__container {
     top: 80px;
 }
 
+/* ============================================================
+   СТИЛИ ГЛАВНОЙ СТРАНИЦЫ (index.html)
+   ============================================================ */
 .about-game__container {
     display: flex;
     align-items: center;
@@ -286,7 +309,7 @@ header .social-network__container {
     text-align: center;
     position: relative;
     top: -500px;
-    font-family: Pixar one;
+    font-family: 'Pixar One', sans-serif;
 }
 
 .about-game-subtitle {
@@ -420,7 +443,7 @@ header .social-network__container {
     text-align: center;
     position: relative;
     top: -920px;
-    font-family: Pixar one;
+    font-family: 'Pixar One', sans-serif;
 }
 
 .about-choose-subtitle {
@@ -533,7 +556,7 @@ footer {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    font-family: Pixar One;
+    font-family: 'Pixar One', sans-serif;
 }
 
 .footer-subtitle {
@@ -577,6 +600,9 @@ footer {
     color: #f6e8aa;
 }
 
+/* ============================================================
+   МОБИЛЬНАЯ АДАПТАЦИЯ ДЛЯ БУРГЕРА
+   ============================================================ */
 @media (max-width: 768px) {
     .hero-section {
         padding: 30px 20px;
@@ -640,12 +666,5 @@ footer {
     .burger-menu,
     .burger-overlay {
         display: none !important;
-    }
-}
-
-@media (min-width: 1920px) {
-    .bottom-decoration-game {
-        border: 1px solid red;
-        margin-top: -100px;
     }
 }

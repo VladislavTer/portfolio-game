@@ -4,24 +4,6 @@
     --gold: #f7bd45;
 }
 
-/* Обычное начертание */
-@font-face {
-    font-family: 'Pixar One';
-    src: url('../fonts/Pixar-One-Regular.otf') format('opentype');
-    font-weight: normal; /* или 400 */
-    font-style: normal;
-    font-display: swap;
-}
-
-/* Жирное начертание */
-@font-face {
-    font-family: 'Pixar One';
-    src: url('../fonts/Pixar-One-Bold.otf') format('opentype');
-    font-weight: bold; /* или 700 */
-    font-style: normal;
-    font-display: swap;
-}
-
 html {
     scroll-behavior: smooth;
     scroll-padding-top: 16px;
@@ -134,12 +116,10 @@ header {
     display: none;
 }
 
-/* FIX: планшетный диапазон 768–1320px — убираем нижний отступ hero-section,
-   отрицательное смещение about-game__container и уменьшаем текст в choose */
+/* FIX: планшетный диапазон 768–1320px */
 @media (min-width: 768px) and (max-width: 1320px) {
     .hero-section,.about-hero-section,.works-hero-section {
         padding: 36px;
-        /* FIX: высота по контенту, без фиксированных 736px */
         height: auto;
         min-height: 690px;
         margin-bottom: 0;
@@ -182,7 +162,6 @@ header {
         font-size: clamp(18px,2.2vw,28px);
     }
 
-    /* FIX: сбрасываем отрицательный top и margin-top, задаём контролируемый padding */
     .about-game__container,
     .about-choose__container {
         top: auto;
@@ -213,7 +192,6 @@ header {
         max-width: 46vw;
     }
 
-    /* FIX: уменьшаем текст в choose__container-info на планшетах 768–1320px */
     .choose__container-info .choose-name {
         font-size: clamp(16px, 2vw, 22px);
         line-height: 1.25;
@@ -334,15 +312,6 @@ header {
     .header-bottom .choose {
         width: 100% !important;
         height: auto;
-    }
-
-    .header-contacts__container {
-        position: relative;
-        left: auto;
-        width: min(100%,345px);
-        height: 98px;
-        margin: 0 auto;
-        background-size: 100% 100%;
     }
 
     .header-contacts__container .contacts-link {
@@ -837,8 +806,7 @@ header {
     display: none;
 }
 
-/* FIX: диапазон 768–1199px — убираем нижний отступ hero-section,
-   отрицательное смещение about-game__container и уменьшаем текст в choose */
+/* FIX: диапазон 768–1199px */
 @media (min-width:768px) and (max-width:1199px) {
     html,body {
         max-width: 100%;
@@ -850,7 +818,6 @@ header {
         height: auto;
         min-height: 690px;
         padding: 32px clamp(22px,4vw,44px);
-        /* FIX: убираем нижний отступ до about-game__container */
         margin-bottom: 0;
         padding-bottom: 32px;
         gap: 20px;
@@ -942,7 +909,6 @@ header {
         top: 63px;
     }
 
-    /* FIX: сбрасываем отрицательный top и margin-top, задаём контролируемый padding */
     .about-game__container,.about-choose__container {
         position: relative;
         inset: auto;
@@ -991,7 +957,6 @@ header {
         max-width: 100%;
     }
 
-    /* FIX: уменьшаем текст в choose__container-info на планшетах 768–1199px */
     .choose__container-info .choose-name {
         font-size: clamp(15px, 1.9vw, 20px);
         line-height: 1.25;
@@ -1128,14 +1093,8 @@ header {
 
 /* ============================================================
    FIX: десктопы 1920px и больше
-   Проблема: фиксированные px-размеры и отрицательные top
-   рассчитаны на 736px hero-section; на широких экранах
-   блоки «разъезжаются». Решение — масштабируем ключевые
-   элементы и корректируем смещения под новую высоту.
    ============================================================ */
 @media (min-width: 1920px) {
-
-    /* --- 1. Hero-секция: больше воздуха, высота под контент --- */
     .hero-section {
         height: auto;
         min-height: 820px;
@@ -1158,7 +1117,6 @@ header {
         transform-origin: right center;
     }
 
-    /* --- 2. Меню: масштабируем пункты --- */
     .menu .menu-list .menu-item:nth-child(1),
     .menu .menu-list .menu-item:nth-child(2) {
         width: clamp(300px, 18vw, 380px);
@@ -1166,7 +1124,6 @@ header {
         font-size: clamp(20px, 1.3vw, 24px);
     }
 
-    /* --- 3. Блок выбора персонажа в шапке --- */
     .choose__container {
         left: clamp(125px, 9vw, 220px);
     }
@@ -1176,7 +1133,6 @@ header {
         height: auto;
     }
 
-    /* --- 4. Контакты в шапке --- */
     .header-contacts__container {
         width: clamp(480px, 28vw, 600px);
         height: auto;
@@ -1186,18 +1142,17 @@ header {
 
     .header-contacts__container .contacts-link {
         font-size: clamp(16px, 1vw, 20px);
-        margin-left: 17.7%; /* сохраняем пропорцию 85/480 */
+        margin-left: 17.7%;
     }
 
     .header-contacts__container .contacts-link:nth-child(1) {
-        top: 30.7%; /* 40/130 */
+        top: 30.7%;
     }
 
     .header-contacts__container .contacts-link:nth-child(2) {
-        top: 61.5%; /* 80/130 */
+        top: 61.5%;
     }
 
-    /* --- 5. About-game: убираем отрицательный top, даём нормальный поток --- */
     .about-game__container {
         top: 0;
         padding: 80px 40px 60px;
@@ -1238,7 +1193,6 @@ header {
         background-size: 100% 100%;
     }
 
-    /* --- 6. Игровая обёртка и декорации: корректируем top --- */
     #app {
         height: clamp(850px, 55vw, 1100px);
     }
@@ -1262,7 +1216,6 @@ header {
         top: 0;
     }
 
-    /* --- 7. Book: убираем отрицательный top --- */
     .book__container {
         top: 0;
         margin-top: 40px;
@@ -1273,7 +1226,6 @@ header {
         width: min(100%, 1400px);
     }
 
-    /* --- 8. About-choose: убираем отрицательный top --- */
     .about-choose__container {
         top: 0;
         padding: 80px 40px 60px;
@@ -1307,7 +1259,6 @@ header {
         max-width: clamp(80px, 7vw, 140px);
     }
 
-    /* --- 9. Карточки выбора: масштабируем --- */
     .about-choose__container .choose__container {
         gap: clamp(30px, 3vw, 60px);
         margin-bottom: 60px;
@@ -1346,7 +1297,6 @@ header {
         background-size: 100% 100%;
     }
 
-    /* --- 10. Футер: центрируем, ограничиваем ширину, убираем отрицательные margin --- */
     .footer__container {
         margin-top: 0;
         margin-bottom: 0;
@@ -1397,7 +1347,6 @@ header {
         gap: 16px;
     }
 
-    /* --- 11. Общий контейнер: ограничиваем ширину контента --- */
     .about-game__container,
     .about-choose__container,
     .character-profile__container,
@@ -1412,4 +1361,3 @@ header {
         margin-inline: auto;
     }
 }
-

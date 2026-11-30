@@ -18,98 +18,6 @@ body {
     background-position: center;
 }
 
-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-.header__container {
-    display: flex;
-    gap: 30px;
-    align-items: center;
-    position: relative;
-    top: -20px;
-}
-
-header .social-network__container {
-    position: relative;
-    top: -8px;
-}
-
-.header-bottom {
-    display: flex;
-    justify-content: space-between;
-    align-items: end;
-}
-
-.menu .menu-list {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-}
-
-.menu .menu-list .menu-item {
-    font-family: Pixar One;
-    font-size: 20px;
-    cursor: pointer;
-    color: #F2E2B9;
-}
-
-.menu .menu-list .menu-item:nth-child(1) {
-    background-image: url(../Sprites/AboutMeLinkBg.svg);
-    background-size: contain;
-    background-repeat: no-repeat;
-    width: 300px;
-    height: 80px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-.menu .menu-list .menu-item:nth-child(2) {
-    background-image: url(../Sprites/MyWorksLinkBg.svg);
-    background-size: contain;
-    background-repeat: no-repeat;
-    width: 300px;
-    height: 80px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-.choose__container {
-    position: relative;
-    left: 125px;
-}
-
-.header-contacts__container {
-    background-image: url(../Sprites/ContactsLinkBg.png);
-    background-size: contain;
-    background-repeat: no-repeat;
-    width: 480px;
-    height: 130px;
-    position: relative;
-    left: 105px;
-}
-
-.header-contacts__container .contacts-link {
-    font-family: Pixar One;
-    font-size: 16px;
-    cursor: pointer;
-    color: #F2E2B9;
-    margin-left: 85px;
-    position: absolute;
-}
-
-.header-contacts__container .contacts-link:nth-child(1) {
-    top: 40px;
-}
-
-.header-contacts__container .contacts-link:nth-child(2) {
-    top: 80px;
-}
-
 .about-content {
     position: relative;
     width: 100%;
@@ -134,18 +42,8 @@ header .social-network__container {
     background-repeat: no-repeat;
     background-position: center top;
     background-size: 100% auto;
-    -webkit-mask-image: linear-gradient(
-        to bottom,
-        #000 0%,
-        #000 34%,
-        transparent 64%
-    );
-    mask-image: linear-gradient(
-        to bottom,
-        #000 0%,
-        #000 34%,
-        transparent 64%
-    );
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 34%, transparent 64%);
+    mask-image: linear-gradient(to bottom, #000 0%, #000 34%, transparent 64%);
     pointer-events: none;
 }
 
@@ -171,7 +69,7 @@ header .social-network__container {
 .character-title__container {
     margin-bottom: 15px;
     text-align: center;
-    font-family: Pixar one;
+    font-family: 'Pixar One', sans-serif;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -233,7 +131,7 @@ header .social-network__container {
     display: flex;
     justify-content: center;
     padding: 20px;
-    font-family: Pixar One;
+    font-family: 'Pixar One', sans-serif;
 }
 
 .character-info__content {
@@ -341,7 +239,7 @@ header .social-network__container {
     display: flex;
     justify-content: center;
     align-items: center;
-    font-family: Pixar One;
+    font-family: 'Pixar One', sans-serif;
 }
 
 .stats-content {
@@ -417,7 +315,7 @@ header .social-network__container {
 }
 
 .character-journey__container {
-    font-family: Pixar One;
+    font-family: 'Pixar One', sans-serif;
     padding: 65px 0 80px 0;
     display: flex;
     flex-direction: column;
@@ -472,7 +370,7 @@ header .social-network__container {
 }
 
 .character-beyond__container {
-    font-family: Pixar One;
+    font-family: 'Pixar One', sans-serif;
     padding: 65px 0 130px 0;
     display: flex;
     flex-direction: column;
