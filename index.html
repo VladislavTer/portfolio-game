@@ -1,8 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
     <head>
-        <meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+        <meta charset="utf-8"/>
+        <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
         <link href="./Sprites/favicon.png" rel="shortcut icon" sizes="96x96" type="image/x-icon"/>
+        
+        <!-- Оптимизация: Предзагрузка критических стилей -->
+        <link rel="preload" href="./css/style.css" as="style">
+        <link rel="preload" href="./Sprites/BgHeroSection.png" as="image">
+        
         <link href="./css/style.css" rel="stylesheet"/>
         <link href="./css/start-screen.css" rel="stylesheet"/>
         <link href="./css/character.css" rel="stylesheet"/>
@@ -10,6 +16,8 @@
         <link rel="stylesheet" href="./css/fireflies.css"/>
         <title>Portfolio Game | Главная</title>
         <link href="./css/responsive.css" rel="stylesheet"/>
+        
+        <!-- Оптимизация: Отложенная загрузка скриптов, чтобы они не блокировали отрисовку -->
         <script defer src="./js/site.js"></script>
         <script defer src="./js/game-loader.js"></script>
         <script defer src="./js/fireflies.js"></script>
@@ -17,15 +25,15 @@
     <body data-page="index" id="top">
         <div class="hero-section">
             <header>
-                <img alt="Логотип" class="logo" src="./Sprites/logo.svg" width="360"/>
+                <img alt="Логотип" class="logo" src="./Sprites/logo.svg" width="360" decoding="async"/>
                 <div class="header__container">
                     <div aria-label="Language / Язык" class="language-switch" role="group">
                         <button aria-label="Переключить на русский" aria-pressed="false" class="language-button" data-lang="ru" type="button">RU</button><button aria-label="Switch to English" aria-pressed="false" class="language-button" data-lang="en" type="button">EN</button>
                     </div>
                     <div class="social-network__container">
-                        <img alt="Ссылка на vk" class="social-network" src="./Sprites/vk-icon.svg" width="80"/>
-                        <img alt="Ссылка на Телеграм" class="social-network" src="./Sprites/tg-icon.svg" width="80"/>
-                        <img alt="Ссылка на Ватсап" class="social-network" src="./Sprites/wt-icon.svg" width="80"/>
+                        <img alt="Ссылка на vk" class="social-network" src="./Sprites/vk-icon.svg" width="80" decoding="async"/>
+                        <img alt="Ссылка на Телеграм" class="social-network" src="./Sprites/tg-icon.svg" width="80" decoding="async"/>
+                        <img alt="Ссылка на Ватсап" class="social-network" src="./Sprites/wt-icon.svg" width="80" decoding="async"/>
                     </div>
                     <button
                         aria-controls="burger-menu"
@@ -62,9 +70,9 @@
                 </nav>
 
                 <div class="burger-menu__social social-network__container">
-                    <img alt="Ссылка на vk" class="social-network" src="./Sprites/vk-icon.svg" width="80"/>
-                    <img alt="Ссылка на Телеграм" class="social-network" src="./Sprites/tg-icon.svg" width="80"/>
-                    <img alt="Ссылка на Ватсап" class="social-network" src="./Sprites/wt-icon.svg" width="80"/>
+                    <img alt="Ссылка на vk" class="social-network" src="./Sprites/vk-icon.svg" width="80" loading="lazy" decoding="async"/>
+                    <img alt="Ссылка на Телеграм" class="social-network" src="./Sprites/tg-icon.svg" width="80" loading="lazy" decoding="async"/>
+                    <img alt="Ссылка на Ватсап" class="social-network" src="./Sprites/wt-icon.svg" width="80" loading="lazy" decoding="async"/>
                 </div>
 
                 <div class="burger-menu__contacts header-contacts__container">
@@ -85,7 +93,7 @@
                     </ul>
                 </nav>
                 <div class="choose__container">
-                    <img alt="Изображение главного героя с декоративными элементами" class="choose" src="./Sprites/Choose.png" width="400"/>
+                    <img alt="Изображение главного героя с декоративными элементами" class="choose" src="./Sprites/Choose.png" width="400" loading="lazy" decoding="async"/>
                 </div>
                 <div class="header-contacts__container">
                     <a class="contacts-link" href="tel:89101745238">8 (910) 174-52-38</a><a class="contacts-link" href="mailto:silaewvlad@mail.ru">silaewvlad@mail.ru</a>
@@ -99,11 +107,11 @@
                 Portfolio game
             </p>
             <div class="title-decoration">
-                <img alt="Декорация заголовка" src="./Sprites/title-decoration.svg"/>
+                <img alt="Декорация заголовка" src="./Sprites/title-decoration.svg" loading="lazy" decoding="async"/>
                 <h1 class="about-game-title" data-en="A little about the game" data-ru="Немного об игре">
                     A little about the game
                 </h1>
-                <img alt="Декорация заголовка" src="./Sprites/title-decoration.svg"/>
+                <img alt="Декорация заголовка" src="./Sprites/title-decoration.svg" loading="lazy" decoding="async"/>
             </div>
             <p class="about-game-desc" data-ru-html="Portfolio Game — интерактивное портфолио на JavaScript и Canvas. Вместо обычного резюме игрок управляет пиксельным персонажем, исследует уровень, поднимается по лестницам и попадает в скрытые зоны, чтобы узнать обо мне и моих работах.&lt;br&gt;&lt;br&gt;&lt;span&gt;Управление:&lt;/span&gt; стрелки — движение и прыжок, &lt;span&gt;E&lt;/span&gt; — подъём по лестнице, &lt;span&gt;R&lt;/span&gt; — переход в разделы «Обо мне» и «Мои работы».">
                 Portfolio Game is an interactive portfolio built with pure JavaScript and Canvas. Instead of a boring resume, the player controls a pixel-art character, explores a level with stairs and invisible zones to learn about me and my works.<br/><br/> <span>Controls:</span> arrow keys — movement and jump, <span>E</span> — climb stairs, <span>R</span> — navigate to the "<span data-en="About Me" data-ru="Обо мне">About Me</span>" and "<span data-en="My Works" data-ru="Мои работы">My Works</span>" sections.
@@ -129,27 +137,29 @@
                     <div class="start-button__container">
                         <button data-en="PLAY" data-ru="ИГРАТЬ" id="btn-play">PLAY</button><button data-en="OPTIONS" data-ru="НАСТРОЙКИ" id="btn-options">OPTIONS</button>
                     </div>
-                    <img alt="Стрелки - клавиши" class="arrows" src="./Sprites/arrows.png" width="120"/><img alt="Иконка помощи" class="help-icon" src="./Sprites/help.png" width="60"/>
+                    <!-- Оптимизация: loading="lazy" для внутриигровых элементов -->
+                    <img alt="Стрелки - клавиши" class="arrows" src="./Sprites/arrows.png" width="120" loading="lazy" decoding="async"/>
+                    <img alt="Иконка помощи" class="help-icon" src="./Sprites/help.png" width="60" loading="lazy" decoding="async"/>
                     <div class="start-character char-left">
-                        <img alt="Персонаж 1" id="menu-player-1" src="./Sprites/Idlle/Idlle1.png"/>
+                        <img alt="Персонаж 1" id="menu-player-1" src="./Sprites/Idlle/Idlle1.png" loading="lazy" decoding="async"/>
                     </div>
                     <div class="start-character char-right">
-                        <img alt="Персонаж 2" id="menu-player-2" src="./Sprites/IdlleGirl/1.png"/>
+                        <img alt="Персонаж 2" id="menu-player-2" src="./Sprites/IdlleGirl/1.png" loading="lazy" decoding="async"/>
                     </div>
                 </section>
                 <section class="screen" id="screen-character">
-                    <img alt="Стрелка назад" class="arrow-back" id="btn-back" src="./Sprites/arrow-back.png" width="50"/>
+                    <img alt="Стрелка назад" class="arrow-back" id="btn-back" src="./Sprites/arrow-back.png" width="50" loading="lazy" decoding="async"/>
                     <div class="stoves_container" id="stove_container-1">
-                        <img alt="Плита персонажа в активном состоянии" class="stove" src="./Sprites/StoveIsActive.png" width="270"/><img alt="Плита персонажа" class="stove" src="./Sprites/Stove.png" width="270"/>
+                        <img alt="Плита персонажа в активном состоянии" class="stove" src="./Sprites/StoveIsActive.png" width="270" loading="lazy" decoding="async"/><img alt="Плита персонажа" class="stove" src="./Sprites/Stove.png" width="270" loading="lazy" decoding="async"/>
                     </div>
                     <div class="stoves_container" id="stove_container-2">
-                        <img alt="Плита персонажа" class="stove" src="./Sprites/Stove.png" width="270"/><img alt="Плита персонажа в активном состоянии" class="stove" src="./Sprites/StoveIsActive.png" width="270"/>
+                        <img alt="Плита персонажа" class="stove" src="./Sprites/Stove.png" width="270" loading="lazy" decoding="async"/><img alt="Плита персонажа в активном состоянии" class="stove" src="./Sprites/StoveIsActive.png" width="270" loading="lazy" decoding="async"/>
                     </div>
                     <div class="character char-left-1">
-                        <img alt="Персонаж 1" id="char-player-1" src="./Sprites/Idlle/Idlle1.png"/>
+                        <img alt="Персонаж 1" id="char-player-1" src="./Sprites/Idlle/Idlle1.png" loading="lazy" decoding="async"/>
                     </div>
                     <div class="character char-right-1">
-                        <img alt="Персонаж 2" id="char-player-2" src="./Sprites/IdlleGirl/1.png"/>
+                        <img alt="Персонаж 2" id="char-player-2" src="./Sprites/IdlleGirl/1.png" loading="lazy" decoding="async"/>
                     </div>
                     <div class="character-name__container">
                         <div class="name-wrapper">
@@ -167,7 +177,7 @@
                 </section>
                 <section class="screen" id="screen-loading">
                     <div class="loading-container">
-                        <img alt="Загрузка..." id="loading-sprite" src="./Sprites/Loading/1.png"/>
+                        <img alt="Загрузка..." id="loading-sprite" src="./Sprites/Loading/1.png" loading="lazy" decoding="async"/>
                     </div>
                 </section>
                 <section class="screen" id="screen-game">
@@ -178,18 +188,18 @@
             </div>
         </div>
         <div class="book__container">
-            <img alt="Книга с историей игры" class="book" src="./Sprites/book.png" width="1100"/>
+            <img alt="Книга с историей игры" class="book" src="./Sprites/book.png" width="1100" loading="lazy" decoding="async"/>
         </div>
         <div class="about-choose__container">
             <p class="about-choose-subtitle" data-en="Portfolio choose" data-ru="Выбор героя">
                 Portfolio choose
             </p>
             <div class="title-decoration">
-                <img alt="Декорация заголовка" src="./Sprites/title-decoration.svg"/>
+                <img alt="Декорация заголовка" src="./Sprites/title-decoration.svg" loading="lazy" decoding="async"/>
                 <h2 class="about-choose-title" data-en="About choose" data-ru="О персонажах">
                     About choose
                 </h2>
-                <img alt="Декорация заголовка" src="./Sprites/title-decoration.svg"/>
+                <img alt="Декорация заголовка" src="./Sprites/title-decoration.svg" loading="lazy" decoding="async"/>
             </div>
             <p class="about-choose-desc" data-ru-html="Меня зовут Владислав, мне 20 лет. Я разработчик программного обеспечения, и моё основное направление — веб-разработка. При этом мои навыки не ограничиваются вебом. Оба персонажа отражают разные стороны моей личности.&lt;br&gt;&lt;br&gt;&lt;span&gt;Почему два персонажа?&lt;/span&gt; Второй герой добавлен, чтобы разнообразить игровую механику.">
                 My name is Vladislav. I am 20 years old. I am a software developer. My primary focus is web development. However, my stack of technologies and skills doesn't end there. Both characters are a reflection of me.<br/><br/><span data-en="Why exactly two characters?" data-ru="Почему два персонажа?">Why exactly two characters?</span> The second character was created to add variety to the gameplay mechanics.
@@ -198,7 +208,7 @@
                 <div class="choose-one__container">
                     <div class="choose-wrapper">
                         <div class="choose__container-img">
-                            <img alt="Персонаж 1" src="./Sprites/image 62.png" width="250"/>
+                            <img alt="Персонаж 1" src="./Sprites/image 62.png" width="250" loading="lazy" decoding="async"/>
                         </div>
                         <div class="choose__container-info">
                             <h3 class="choose-name" data-en="Vladislav (the hero)" data-ru="Владислав (герой)">
@@ -213,7 +223,7 @@
                 <div class="choose-two__container">
                     <div class="choose-wrapper">
                         <div class="choose__container-img">
-                            <img alt="Персонаж 1" src="./Sprites/image 62.png" width="250"/>
+                            <img alt="Персонаж 1" src="./Sprites/image 62.png" width="250" loading="lazy" decoding="async"/>
                         </div>
                         <div class="choose__container-info">
                             <h3 class="choose-name" data-en="Vladislav (the casual)" data-ru="Владислав (обычный)">
@@ -243,7 +253,9 @@
                 </p>
                 <button class="footer-btn" data-action="new-quest" data-en="Start a new quest" data-ru="Начать новый квест">Start a new quest</button>
                 <div class="social-network__container social-network__container-footer">
-                    <img alt="Ссылка на vk" class="social-network" src="./Sprites/vk-icon.svg" width="90"/><img alt="Ссылка на Телеграм" class="social-network" src="./Sprites/tg-icon.svg" width="90"/><img alt="Ссылка на Ватсап" class="social-network" src="./Sprites/wt-icon.svg" width="90"/>
+                    <img alt="Ссылка на vk" class="social-network" src="./Sprites/vk-icon.svg" width="90" loading="lazy" decoding="async"/>
+                    <img alt="Ссылка на Телеграм" class="social-network" src="./Sprites/tg-icon.svg" width="90" loading="lazy" decoding="async"/>
+                    <img alt="Ссылка на Ватсап" class="social-network" src="./Sprites/wt-icon.svg" width="90" loading="lazy" decoding="async"/>
                 </div>
             </footer>
         </div>
@@ -293,7 +305,6 @@
                     }
                 });
 
-                // Закрываем меню при клике по ссылке
                 burgerMenu.querySelectorAll('a').forEach((link) => {
                     link.addEventListener('click', closeMenu);
                 });

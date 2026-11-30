@@ -4,6 +4,11 @@
         <meta charset="utf-8"/>
         <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
         <link href="./Sprites/favicon.png" rel="shortcut icon" sizes="96x96" type="image/x-icon"/>
+        
+        <!-- Оптимизация: Предзагрузка -->
+        <link rel="preload" href="./css/style.css" as="style">
+        <link rel="preload" href="./Sprites/about-hero-section.png" as="image">
+
         <link href="./css/style.css" rel="stylesheet"/>
         <link href="./css/about.css" rel="stylesheet"/>
         <title>Portfolio Game | Обо мне</title>
@@ -13,16 +18,16 @@
     <body data-page="about" id="top">
         <div class="about-hero-section">
             <header>
-                <img alt="Логотип" class="logo" src="./Sprites/logo.svg" width="360"/>
+                <img alt="Логотип" class="logo" src="./Sprites/logo.svg" width="360" decoding="async"/>
                 <div class="header__container">
                     <div aria-label="Language / Язык" class="language-switch" role="group">
                         <button aria-label="Переключить на русский" aria-pressed="false" class="language-button" data-lang="ru" type="button">RU</button>
                         <button aria-label="Switch to English" aria-pressed="false" class="language-button" data-lang="en" type="button">EN</button>
                     </div>
                     <div class="social-network__container">
-                        <img alt="Ссылка на vk" class="social-network" src="./Sprites/vk-icon.svg" width="80"/>
-                        <img alt="Ссылка на Телеграм" class="social-network" src="./Sprites/tg-icon.svg" width="80"/>
-                        <img alt="Ссылка на Ватсап" class="social-network" src="./Sprites/wt-icon.svg" width="80"/>
+                        <img alt="Ссылка на vk" class="social-network" src="./Sprites/vk-icon.svg" width="80" loading="lazy" decoding="async"/>
+                        <img alt="Ссылка на Телеграм" class="social-network" src="./Sprites/tg-icon.svg" width="80" loading="lazy" decoding="async"/>
+                        <img alt="Ссылка на Ватсап" class="social-network" src="./Sprites/wt-icon.svg" width="80" loading="lazy" decoding="async"/>
                     </div>
                     <button
                         aria-controls="burger-menu"
@@ -58,9 +63,9 @@
                 </nav>
 
                 <div class="burger-menu__social social-network__container">
-                    <img alt="Ссылка на vk" class="social-network" src="./Sprites/vk-icon.svg" width="80"/>
-                    <img alt="Ссылка на Телеграм" class="social-network" src="./Sprites/tg-icon.svg" width="80"/>
-                    <img alt="Ссылка на Ватсап" class="social-network" src="./Sprites/wt-icon.svg" width="80"/>
+                    <img alt="Ссылка на vk" class="social-network" src="./Sprites/vk-icon.svg" width="80" loading="lazy" decoding="async"/>
+                    <img alt="Ссылка на Телеграм" class="social-network" src="./Sprites/tg-icon.svg" width="80" loading="lazy" decoding="async"/>
+                    <img alt="Ссылка на Ватсап" class="social-network" src="./Sprites/wt-icon.svg" width="80" loading="lazy" decoding="async"/>
                 </div>
 
                 <div class="burger-menu__contacts header-contacts__container">
@@ -81,7 +86,7 @@
                     </ul>
                 </nav>
                 <div class="choose__container">
-                    <img alt="Изображение главного героя с декоративными элементами" class="choose" src="./Sprites/character_typing_animated.gif" width="400"/>
+                    <img alt="Изображение главного героя с декоративными элементами" class="choose" src="./Sprites/character_typing_animated.gif" width="400" loading="lazy" decoding="async"/>
                 </div>
                 <div class="header-contacts__container">
                     <a class="contacts-link" href="tel:89101745238">8 (910) 174-52-38</a>
@@ -94,11 +99,11 @@
             <section class="character-profile__container">
                 <div class="character-title__container">
                     <div class="title-decoration">
-                        <img alt="Декорация заголовка" src="./Sprites/title-decoration.svg"/>
+                        <img alt="Декорация заголовка" src="./Sprites/title-decoration.svg" loading="lazy" decoding="async"/>
                         <h1 class="character-profile-title" data-en="01. CHARACTER PROFILE" data-ru="01. ПРОФИЛЬ ПЕРСОНАЖА">
                             01. CHARACTER PROFILE
                         </h1>
-                        <img alt="Декорация заголовка" src="./Sprites/title-decoration.svg"/>
+                        <img alt="Декорация заголовка" src="./Sprites/title-decoration.svg" loading="lazy" decoding="async"/>
                     </div>
                     <h3 class="character-profile-subtitle" data-en="BASIC INFORMATION ABOUT ME" data-ru="ОСНОВНАЯ ИНФОРМАЦИЯ ОБО МНЕ">
                         BASIC INFORMATION ABOUT ME
@@ -106,7 +111,7 @@
                 </div>
                 <div class="character-profile_info__container">
                     <div class="character-img__container">
-                        <img alt="" id="casual-avatar" src="./Sprites/IdlleGirl/1.png"/>
+                        <img alt="" id="casual-avatar" src="./Sprites/IdlleGirl/1.png" loading="lazy" decoding="async"/>
                     </div>
                     <div class="character-info__container">
                         <div class="character-info__content">
@@ -146,31 +151,31 @@
                             </h2>
                             <div class="stats-list">
                                 <div class="stat-row">
-                                    <img class="stat-icon" src="./Sprites/icons/hearth-icon.png"><span class="stat-name" data-en="CREATIVITY" data-ru="КРЕАТИВНОСТЬ">CREATIVITY</span>
+                                    <img class="stat-icon" src="./Sprites/icons/hearth-icon.png" loading="lazy" decoding="async"><span class="stat-name" data-en="CREATIVITY" data-ru="КРЕАТИВНОСТЬ">CREATIVITY</span>
                                     <div class="stat-bar">
                                         <div class="stat-fill" style="width: 85%;"></div>
                                     </div>
                                 </div>
                                 <div class="stat-row">
-                                    <img class="stat-icon" src="./Sprites/icons/shesterenka-icon.png"><span class="stat-name" data-en="LOGIC" data-ru="ЛОГИКА">LOGIC</span>
+                                    <img class="stat-icon" src="./Sprites/icons/shesterenka-icon.png" loading="lazy" decoding="async"><span class="stat-name" data-en="LOGIC" data-ru="ЛОГИКА">LOGIC</span>
                                     <div class="stat-bar">
                                         <div class="stat-fill" style="width: 90%;"></div>
                                     </div>
                                 </div>
                                 <div class="stat-row">
-                                    <img class="stat-icon" src="./Sprites/icons/star-icon.png"><span class="stat-name" data-en="PERSISTENCE" data-ru="УПОРСТВО">PERSISTENCE</span>
+                                    <img class="stat-icon" src="./Sprites/icons/star-icon.png" loading="lazy" decoding="async"><span class="stat-name" data-en="PERSISTENCE" data-ru="УПОРСТВО">PERSISTENCE</span>
                                     <div class="stat-bar">
                                         <div class="stat-fill" style="width: 75%;"></div>
                                     </div>
                                 </div>
                                 <div class="stat-row">
-                                    <img class="stat-icon" src="./Sprites/icons/lamp-icon.png"><span class="stat-name" data-en="CURIOSITY" data-ru="ЛЮБОЗНАТЕЛЬНОСТЬ">CURIOSITY</span>
+                                    <img class="stat-icon" src="./Sprites/icons/lamp-icon.png" loading="lazy" decoding="async"><span class="stat-name" data-en="CURIOSITY" data-ru="ЛЮБОЗНАТЕЛЬНОСТЬ">CURIOSITY</span>
                                     <div class="stat-bar">
                                         <div class="stat-fill" style="width: 95%;"></div>
                                     </div>
                                 </div>
                                 <div class="stat-row">
-                                    <img class="stat-icon" src="./Sprites/icons/leaf-icon.png"><span class="stat-name" data-en="COFFEE POWER" data-ru="СИЛА КОФЕ">COFFEE POWER</span>
+                                    <img class="stat-icon" src="./Sprites/icons/leaf-icon.png" loading="lazy" decoding="async"><span class="stat-name" data-en="COFFEE POWER" data-ru="СИЛА КОФЕ">COFFEE POWER</span>
                                     <div class="stat-bar">
                                         <div class="stat-fill" style="width: 100%;"></div>
                                     </div>
@@ -184,36 +189,36 @@
             <section class="character-skills__container">
                 <div class="character-title__container">
                     <div class="title-decoration">
-                        <img alt="Декорация заголовка" src="./Sprites/title-decoration.svg"/>
+                        <img alt="Декорация заголовка" src="./Sprites/title-decoration.svg" loading="lazy" decoding="async"/>
                         <h2 class="character-skills-title" data-en="02. SKILL INVENTORY" data-ru="02. МОИ НАВЫКИ">
                             02. SKILL INVENTORY
                         </h2>
-                        <img alt="Декорация заголовка" src="./Sprites/title-decoration.svg"/>
+                        <img alt="Декорация заголовка" src="./Sprites/title-decoration.svg" loading="lazy" decoding="async"/>
                     </div>
                     <h3 class="character-skills-subtitle" data-en="TOOLS AND TECHONOLOGIES I WORK WITH" data-ru="ИНСТРУМЕНТЫ И ТЕХНОЛОГИИ, С КОТОРЫМИ Я РАБОТАЮ">
                         TOOLS AND TECHONOLOGIES I WORK WITH
                     </h3>
                 </div>
                 <div class="skills-img__container">
-                    <img alt="" src="./Sprites/skills-tehn.png" width="650"/>
+                    <img alt="" src="./Sprites/skills-tehn.png" width="650" loading="lazy" decoding="async"/>
                 </div>
             </section>
 
             <section class="character-journey__container">
                 <div class="character-title__container">
                     <div class="title-decoration">
-                        <img alt="Декорация заголовка" src="./Sprites/title-decoration.svg"/>
+                        <img alt="Декорация заголовка" src="./Sprites/title-decoration.svg" loading="lazy" decoding="async"/>
                         <h2 class="character-journey-title" data-en="03. MY JOURNEY" data-ru="03. МОЙ ПУТЬ">
                             03. MY JOURNEY
                         </h2>
-                        <img alt="Декорация заголовка" src="./Sprites/title-decoration.svg"/>
+                        <img alt="Декорация заголовка" src="./Sprites/title-decoration.svg" loading="lazy" decoding="async"/>
                     </div>
                     <h3 class="character-journey-subtitle" data-en="MAIN MILESTONES ON MY PATH" data-ru="ОСНОВНЫЕ ЭТАПЫ МОЕГО ПУТИ">
                         MAIN MILESTONES ON MY PATH
                     </h3>
                 </div>
                 <div class="journey-img__container">
-                    <img alt="" class="journey-balka" src="./Sprites/balka.png" width="1000"/>
+                    <img alt="" class="journey-balka" src="./Sprites/balka.png" width="1000" loading="lazy" decoding="async"/>
                     <div class="journey-box__container">
                         <div class="journey-box">
                             <h3 class="journey-box-title">
@@ -222,7 +227,7 @@
                             <p class="journey-box-desc">
                                 Started learning<br/> programming and <br/> web development. <br/> Discovered my <br/> passion for creating <br/> things on the web
                             </p>
-                            <img alt="" class="journey-box-icon" src="./Sprites/icons/rostok.png" width="64"/>
+                            <img alt="" class="journey-box-icon" src="./Sprites/icons/rostok.png" width="64" loading="lazy" decoding="async"/>
                         </div>
                         <div class="journey-box">
                             <h3 class="journey-box-title">
@@ -231,7 +236,7 @@
                             <p class="journey-box-desc">
                                 Built my first<br/> serious projects <br/> and explored <br/> different <br/> technologies.
                             </p>
-                            <img alt="" class="journey-box-icon" src="./Sprites/icons/map.png" width="64"/>
+                            <img alt="" class="journey-box-icon" src="./Sprites/icons/map.png" width="64" loading="lazy" decoding="async"/>
                         </div>
                         <div class="journey-box">
                             <h3 class="journey-box-title">
@@ -240,7 +245,7 @@
                             <p class="journey-box-desc">
                                 Focused on<br/> JavaScript, Canvas <br/> interfaces. Started <br/> working on more <br/> complex ideas.
                             </p>
-                            <img alt="" class="journey-box-icon" src="./Sprites/icons/stat.png" width="64"/>
+                            <img alt="" class="journey-box-icon" src="./Sprites/icons/stat.png" width="64" loading="lazy" decoding="async"/>
                         </div>
                         <div class="journey-box">
                             <h3 class="journey-box-title">
@@ -249,7 +254,7 @@
                             <p class="journey-box-desc">
                                 Continuing to<br/> developer my skills, <br/> create new projects <br/> and explore game <br/> development <br/> opportuinties.
                             </p>
-                            <img alt="" class="journey-box-icon" src="./Sprites/icons/clock.png" width="64"/>
+                            <img alt="" class="journey-box-icon" src="./Sprites/icons/clock.png" width="64" loading="lazy" decoding="async"/>
                         </div>
                     </div>
                 </div>
@@ -258,11 +263,11 @@
             <section class="character-beyond__container">
                 <div class="character-title__container">
                     <div class="title-decoration">
-                        <img alt="Декорация заголовка" src="./Sprites/title-decoration.svg"/>
+                        <img alt="Декорация заголовка" src="./Sprites/title-decoration.svg" loading="lazy" decoding="async"/>
                         <h2 class="character-beyond-title" data-en="04. BEYOND CODE" data-ru="04. ЗА ПРЕДЕЛАМИ КОДА">
                             04. BEYOND CODE
                         </h2>
-                        <img alt="Декорация заголовка" src="./Sprites/title-decoration.svg"/>
+                        <img alt="Декорация заголовка" src="./Sprites/title-decoration.svg" loading="lazy" decoding="async"/>
                     </div>
                     <h3 class="character-beyond-subtitle" data-en="THINGS that inspire me" data-ru="ТО, ЧТО МЕНЯ ВДОХНОВЛЯЕТ">
                         THINGS that inspire me
@@ -271,7 +276,7 @@
                 <div class="beyond-img__container">
                     <div class="beyond-box__container">
                         <div class="beyond-box">
-                            <img alt="" class="beyond-box-icon" src="./Sprites/icons/books.png" width="80"/>
+                            <img alt="" class="beyond-box-icon" src="./Sprites/icons/books.png" width="80" loading="lazy" decoding="async"/>
                             <h3 class="beyond-box-title" data-en="LEARNING" data-ru="ОБУЧЕНИЕ">
                                 LEARNING
                             </h3>
@@ -280,7 +285,7 @@
                             </p>
                         </div>
                         <div class="beyond-box">
-                            <img alt="" class="beyond-box-icon" src="./Sprites/icons/derevo.png" width="80"/>
+                            <img alt="" class="beyond-box-icon" src="./Sprites/icons/derevo.png" width="80" loading="lazy" decoding="async"/>
                             <h3 class="beyond-box-title" data-en="NATURE" data-ru="ПРИРОДА">
                                 NATURE
                             </h3>
@@ -289,7 +294,7 @@
                             </p>
                         </div>
                         <div class="beyond-box">
-                            <img alt="" class="beyond-box-icon" src="./Sprites/icons/cofee.png" width="80"/>
+                            <img alt="" class="beyond-box-icon" src="./Sprites/icons/cofee.png" width="80" loading="lazy" decoding="async"/>
                             <h3 class="beyond-box-title" data-en="COFFEE" data-ru="КОФЕ">
                                 COFFEE
                             </h3>
@@ -316,9 +321,9 @@
                 </p>
                 <button class="footer-btn" data-action="works" data-en="My works" data-ru="Мои работы">My works</button>
                 <div class="social-network__container social-network__container-footer">
-                    <img alt="Ссылка на vk" class="social-network" src="./Sprites/vk-icon.svg" width="90"/>
-                    <img alt="Ссылка на Телеграм" class="social-network" src="./Sprites/tg-icon.svg" width="90"/>
-                    <img alt="Ссылка на Ватсап" class="social-network" src="./Sprites/wt-icon.svg" width="90"/>
+                    <img alt="Ссылка на vk" class="social-network" src="./Sprites/vk-icon.svg" width="90" loading="lazy" decoding="async"/>
+                    <img alt="Ссылка на Телеграм" class="social-network" src="./Sprites/tg-icon.svg" width="90" loading="lazy" decoding="async"/>
+                    <img alt="Ссылка на Ватсап" class="social-network" src="./Sprites/wt-icon.svg" width="90" loading="lazy" decoding="async"/>
                 </div>
             </footer>
         </div>
