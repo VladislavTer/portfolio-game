@@ -60,18 +60,17 @@
     width: clamp(280px, 40vw, 450px); 
     display: flex;
     justify-content: space-between;
-    padding: 0 20px;
 }
 
 .character-name {
-    font-size: clamp(14px, 1.8vw, 20px);
+    font-size: clamp(10px, 1.4vw, 16px);
     color: #422e1a;
     font-family: Pixar One;
     white-space: nowrap;
 }
 
 .character-name:nth-child(2) {
-    margin-right: -14px;
+    margin-right: -16px;
 }
 
 /* Контейнер для кнопки Continue */
@@ -110,7 +109,7 @@
 .character {
     position: absolute;
     bottom: 280px;
-    z-index: 1;
+    z-index: 2;
     pointer-events: none;
 }
 
@@ -120,7 +119,7 @@
 
 .character img {
     /* Масштабируем размер самих персонажей */
-    width: clamp(60px, 8vw, 110px); 
+    width: clamp(50px, 6vw, 80px); 
     height: auto;
     image-rendering: pixelated;
     image-rendering: crisp-edges;
@@ -128,39 +127,41 @@
 
 /* Позиционирование персонажей относительно центра */
 .char-left-1 {
-    left: 30%; /* Вместо жестких 580px */
-    bottom: 35%; /* Привязка к высоте */
+    left: 37%; /* Вместо жестких 580px */
+    bottom: 38%; /* Привязка к высоте */
 }
 
 .char-right-1 {
-    right: 30%; /* Вместо жестких 570px */
-    bottom: 35%;
+    right: 37%; /* Вместо жестких 570px */
+    bottom: 38%;
 }
-
-/* ============================================================
-   Специфичные настройки для разных разрешений
-   ============================================================ */
 
 /* Ноутбуки (1366x768, 1440x900) */
 @media (min-width: 992px) and (max-width: 1600px) {
     .char-left-1 {
-        left: 28%;
+        left: 37%;
     }
     .char-right-1 {
-        right: 28%;
+        right: 37%;
     }
 }
 
 /* Большие ПК (1920px+) */
 @media (min-width: 1920px) {
     #screen-character {
-        max-height: 1080px; /* Чтобы не растягивалось на 4K мониторах */
+        max-height: 1080px; 
     }
 
     .char-left-1 {
-        left: 32%;
+        left: 40%;
+        bottom: 34%;
     }
     .char-right-1 {
-        right: 32%;
+        right: 40%;
+        bottom: 34%;
+    }
+
+    .character-name__container {
+        bottom: 30%;
     }
 }

@@ -1360,4 +1360,20 @@ header {
         max-width: 1800px;
         margin-inline: auto;
     }
+
+    .choose__container-img {
+        width: 75%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .choose__container-img img {
+        width: 100%;
+    }
+
+    .header-bottom > .choose__container {
+        position: relative;
+        top: 60px;
+    }
 }

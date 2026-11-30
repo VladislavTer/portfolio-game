@@ -23,7 +23,7 @@
 /* Центральный контейнер для кнопок */
 .start-button__container {
     position: absolute;
-    top: 45%; /* Чуть выше центра, подстраиваем под фон */
+    top: 50%; /* Чуть выше центра, подстраиваем под фон */
     left: 50%;
     transform: translate(-50%, -50%);
     display: flex;
