@@ -422,6 +422,10 @@ header .social-network__container {
     pointer-events: none;
 }
 
+.bottom-decoration-game:nth-child(2) {
+    top: -100px;
+}
+
 .game-wrapper {
     position: relative;
     top: -700px;
