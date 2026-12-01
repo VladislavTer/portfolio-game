@@ -1,22 +1,22 @@
-
 "use strict";
 
 (() => {
     const LANG_KEY = "portfolio-game-language";
     const SUPPORTED_LANGUAGES = ["ru", "en"];
+    const DEFAULT_LANGUAGE = "ru";
 
     const PAGE_TITLES = {
         index: {
-            ru: "Игра-портфолио — Главная",
-            en: "Portfolio Game — Home"
+            ru: "Portfolio Game | Главная",
+            en: "Portfolio Game | Home"
         },
         about: {
-            ru: "Обо мне — Игра-портфолио",
-            en: "About Me — Portfolio Game"
+            ru: "Portfolio Game | Обо мне",
+            en: "Portfolio Game | About Me"
         },
         works: {
-            ru: "Мои работы — Игра-портфолио",
-            en: "My Works — Portfolio Game"
+            ru: "Portfolio Game | Мои работы",
+            en: "Portfolio Game | My Works"
         }
     };
 
@@ -36,10 +36,10 @@
                 return savedLanguage;
             }
         } catch {
-            return "en";
+            return DEFAULT_LANGUAGE;
         }
 
-        return "en";
+        return DEFAULT_LANGUAGE;
     }
 
     let currentLanguage = getSavedLanguage();
@@ -52,16 +52,23 @@
         }
     }
 
+    /**
+     * Обновляет текстовые узлы элементов с атрибутами data-ru / data-en.
+     * Не трогает элементы, внутри которых есть другие локализуемые элементы,
+     * чтобы не затирать вложенную разметку.
+     */
     function updateTextContent(language) {
-        const elements = document.querySelectorAll(
-            "[data-en][data-ru]"
-        );
+        const elements = document.querySelectorAll("[data-en][data-ru]");
 
         elements.forEach((element) => {
-            if (element.closest("[data-ru-html]")) {
+            // Пропускаем элементы внутри HTML-блоков (data-ru-html / data-en-html):
+            // их содержимое управляется отдельно через updateHtmlContent.
+            if (element.closest("[data-ru-html], [data-en-html]")) {
                 return;
             }
 
+            // Пропускаем контейнеры, у которых есть вложенные локализуемые элементы —
+            // иначе затрём вложенную разметку.
             if (element.querySelector("[data-en][data-ru]")) {
                 return;
             }
@@ -84,21 +91,24 @@
         });
     }
 
+    /**
+     * Обновляет HTML-содержимое элементов с data-ru-html / data-en-html.
+     * Оба варианта хранятся прямо в атрибутах, поэтому не нужно
+     * запоминать "originalHtml" — можно свободно переключаться туда-обратно.
+     */
     function updateHtmlContent(language) {
-        const elements = document.querySelectorAll("[data-ru-html]");
+        const elements = document.querySelectorAll(
+            "[data-ru-html], [data-en-html]"
+        );
 
         elements.forEach((element) => {
-            if (!Object.prototype.hasOwnProperty.call(
-                element.dataset,
-                "originalHtml"
-            )) {
-                element.dataset.originalHtml = element.innerHTML;
-            }
+            const attributeName =
+                language === "ru" ? "data-ru-html" : "data-en-html";
 
-            if (language === "ru") {
-                element.innerHTML = element.dataset.ruHtml;
-            } else {
-                element.innerHTML = element.dataset.originalHtml;
+            const value = element.getAttribute(attributeName);
+
+            if (value !== null) {
+                element.innerHTML = value;
             }
         });
     }
